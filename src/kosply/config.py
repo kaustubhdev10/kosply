@@ -20,8 +20,9 @@ class Env(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    anthropic_api_key: SecretStr | None = None
+    gemini_api_key: SecretStr | None = None
     llm_model: str | None = None
+    llm_rpm: int = 10
     telegram_bot_token: SecretStr | None = None
     telegram_chat_id: str | None = None
     google_credentials_file: Path = Path("secrets/google_credentials.json")

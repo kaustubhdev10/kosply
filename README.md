@@ -109,7 +109,7 @@ Each stage reads from and writes to the database, so you can run, re-run and tes
 | HTML parsing | `selectolax`, `beautifulsoup4` |
 | Browser automation | Playwright (Chromium) |
 | Database | SQLite via `SQLModel` |
-| LLM | `anthropic` SDK behind a provider-agnostic client in `src/kosply/llm/client.py` |
+| LLM | Gemini (REST via `httpx`) behind a provider-agnostic client in `src/kosply/llm/client.py` |
 | Validation and settings | `pydantic` v2, `pydantic-settings` |
 | Resume rendering | [Typst](https://typst.app) |
 | Approvals and alerts | Telegram Bot API (`python-telegram-bot`) |
@@ -242,7 +242,7 @@ which python                          # should end in kosply/.venv/bin/python
 uv pip check                          # or: pip check
 
 # 3. Core imports resolve
-python -c "import anthropic, httpx, playwright, pydantic, sqlmodel, telegram, gspread, apscheduler, typer; print('imports ok')"
+python -c "import httpx, playwright, pydantic, sqlmodel, telegram, gspread, apscheduler, typer; print('imports ok')"
 
 # 4. Entry point is installed
 kosply --help
@@ -288,7 +288,8 @@ The template is in `.env.example`.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Yes (LLM stages) | API key for the LLM client |
+| `GEMINI_API_KEY` | Yes (LLM stages) | Gemini API key (free from Google AI Studio) |
+| `LLM_RPM` | No | Client-side request cap per minute (default 10) |
 | `LLM_MODEL` | Yes (LLM stages) | Model ID used for parsing, scoring and tailoring |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Yes (approvals) | Telegram bot credentials |
 | `GOOGLE_CREDENTIALS_FILE`, `GOOGLE_TOKEN_FILE` | Yes (Gmail) | OAuth client file and stored token |
@@ -580,7 +581,7 @@ Conventions:
 - [x] Read-only Telegram digest
 
 ### Phase 2: Analysis and tailoring
-- [ ] LLM client with rate limiting and retries
+- [x] LLM client with rate limiting and retries (Gemini)
 - [ ] JD parser with schema validation
 - [ ] Fit scorer
 - [ ] Selector, rewriter and guardrail
