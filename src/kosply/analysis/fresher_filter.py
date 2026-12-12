@@ -1,15 +1,19 @@
 """Rule-based fresher filter. Runs before any LLM call.
 
-Phase 1 covers title, experience, location and red-flag rules. Domain matching uses
-`include_title_keywords`; batch-year eligibility needs the parsed JD (Phase 2).
+`apply_rules` covers title, experience, location and red-flag rules on raw text.
+`apply_parsed_rules` runs after the LLM parse: experience, domain, batch-year and red flags.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from kosply.config import SearchSettings
+
+if TYPE_CHECKING:
+    from kosply.analysis.jd_parser import ParsedJD
 
 RULES_VERSION = "rules-v1"
 
@@ -89,5 +93,32 @@ def apply_rules(
             result.warnings.append(f"red flag: {name}")
             result.reasons.append(f"red flag: {name}")
 
+    result.keep = not result.reasons
+    return result
+
+
+def apply_parsed_rules(
+    parsed: ParsedJD, search: SearchSettings, graduation_year: int | None
+) -> FilterResult:
+    result = FilterResult(keep=True)
+    lo = parsed.experience_min_years
+    if lo is not None and lo > search.max_experience_years:
+        result.reasons.append(
+            f"requires {lo:g}+ years experience (max {search.max_experience_years})"
+        )
+    if parsed.seniority in {"mid", "senior"}:
+        result.reasons.append(f"seniority is {parsed.seniority}")
+    domains = [d for d in parsed.domains if d != "other"]
+    if parsed.domains and not set(domains) & set(search.target_domains):
+        result.reasons.append(f"domains {parsed.domains} not targeted")
+    if parsed.eligible_batches and graduation_year not in parsed.eligible_batches:
+        result.reasons.append(
+            f"open to batches {parsed.eligible_batches}, you graduate in {graduation_year}"
+        )
+    if parsed.work_mode != "unknown" and parsed.work_mode not in search.work_modes:
+        result.reasons.append(f"work mode {parsed.work_mode} not wanted")
+    for flag in parsed.red_flags:
+        result.warnings.append(f"red flag: {flag}")
+        result.reasons.append(f"red flag: {flag}")
     result.keep = not result.reasons
     return result

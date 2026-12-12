@@ -1,0 +1,44 @@
+personal:
+  name: "Asha Rao"
+  email: "asha@example.com"
+  phone: "+91-9000000000"
+  location: "Bengaluru, Karnataka"
+  links: {github: "https://github.com/asha", linkedin: "", portfolio: ""}
+education:
+  - {degree: "B.E. Computer Science", institution: "RV College", start: 2021, end: 2025, cgpa: 8.4}
+skills:
+  languages: ["Python", "Java", "SQL"]
+  ml_dl: ["PyTorch", "scikit-learn"]
+  web: ["FastAPI", "React"]
+  tools: ["Git", "Docker"]
+experience:
+  - id: exp1
+    role: "Software Engineering Intern"
+    company: "Acme Labs"
+    start: "2024-06"
+    end: "2024-08"
+    bullets:
+      - id: b1
+        text: "Built a FastAPI service that reduced report generation time from 10 min to 40 s."
+        skills: ["Python", "FastAPI", "SQL"]
+        metrics: ["10 min -> 40 s"]
+      - id: b2
+        text: "Wrote unit tests for the billing module."
+        skills: ["Java"]
+projects:
+  - id: proj_rag
+    name: "RAG Document QA"
+    link: "https://github.com/asha/rag"
+    bullets:
+      - id: p1
+        text: "Built a retrieval QA system over 2,000 PDFs using PyTorch embeddings."
+        skills: ["Python", "PyTorch"]
+        metrics: ["2,000 PDFs"]
+  - id: proj_web
+    name: "Expense Tracker"
+    bullets:
+      - id: p2
+        text: "Made a React dashboard for tracking expenses."
+        skills: ["React"]
+achievements: ["Top 5% in a college hackathon"]
+certifications: []

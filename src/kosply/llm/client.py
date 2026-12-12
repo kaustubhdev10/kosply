@@ -43,6 +43,14 @@ def load_prompt(name: str) -> str:
     return (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8")
 
 
+def render_prompt(name: str, **values: object) -> str:
+    """Fill `{key}` placeholders. Plain replace, so JSON braces in prompts are safe."""
+    text = load_prompt(name)
+    for key, value in values.items():
+        text = text.replace("{" + key + "}", str(value))
+    return text
+
+
 class RateLimiter:
     """Allow at most `rpm` calls in any rolling 60-second window."""
 
