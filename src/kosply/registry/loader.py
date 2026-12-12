@@ -12,7 +12,15 @@ from kosply.config import CONFIG_DIR
 
 Area = Literal["whitefield", "marathahalli", "bellandur", "manyata", "bengaluru"]
 Ats = Literal[
-    "greenhouse", "lever", "ashby", "smartrecruiters", "workday", "oracle", "generic_html"
+    "greenhouse",
+    "lever",
+    "ashby",
+    "smartrecruiters",
+    "workday",
+    "oracle",
+    "phenom",
+    "eightfold",
+    "generic_html",
 ]
 Priority = Literal["high", "medium", "low"]
 LocationCheck = Literal["confirmed", "tenant_list", "hiring"]
@@ -37,6 +45,15 @@ class OracleToken(BaseModel):
     site: str  # e.g. "CX_1001"
 
 
+class EightfoldToken(BaseModel):
+    """Eightfold career site: host serving /api/pcsx, and the customer domain parameter."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    host: str  # e.g. "jobs.ericsson.com"
+    domain: str  # e.g. "ericsson.com"
+
+
 class Company(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -45,7 +62,7 @@ class Company(BaseModel):
     campus: str
     careers_url: HttpUrl
     ats: Ats
-    ats_token: str | WorkdayToken | OracleToken | None = None
+    ats_token: str | WorkdayToken | OracleToken | EightfoldToken | None = None
     priority: Priority = "medium"
     location_check: LocationCheck | None = None
     fresher_note: str | None = None
@@ -57,9 +74,10 @@ class Company(BaseModel):
             raise ValueError(f"{self.name}: workday needs ats_token {{tenant, site, host}}")
         if self.ats == "oracle" and not isinstance(self.ats_token, OracleToken):
             raise ValueError(f"{self.name}: oracle needs ats_token {{host, site}}")
-        if self.ats in {"greenhouse", "lever", "ashby", "smartrecruiters"} and not isinstance(
-            self.ats_token, str
-        ):
+        if self.ats == "eightfold" and not isinstance(self.ats_token, EightfoldToken):
+            raise ValueError(f"{self.name}: eightfold needs ats_token {{host, domain}}")
+        string_token = {"greenhouse", "lever", "ashby", "smartrecruiters", "phenom"}
+        if self.ats in string_token and not isinstance(self.ats_token, str):
             raise ValueError(f"{self.name}: {self.ats} needs a string ats_token")
         if self.ats == "generic_html" and not self.selectors:
             raise ValueError(f"{self.name}: generic_html needs selectors")

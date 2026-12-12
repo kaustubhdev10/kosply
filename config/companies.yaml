@@ -17,19 +17,19 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://indiajobs.target.com"
   location_check: confirmed
-  # lookup 2026-12-12: Workday tenant target.wd5; site name from the careers page did not return jobs. Open a job and copy the site from its URL
-  ats: TODO
-  ats_token: TODO
+  # Workday site confirmed by loading the careers page in a browser 2026-12-12; API check pending (Workday was rate-limiting this machine)
+  ats: workday
+  ats_token: { tenant: "target", site: "targetcareers", host: "wd5" }
   priority: high
 
 - name: "Lowe's India"
   area: manyata
   campus: "Embassy Manyata Business Park (Willow L2)"
-  careers_url: "https://talent.lowes.com"
+  careers_url: "https://talent.lowes.com/in/en"
   location_check: confirmed
-  # lookup 2026-12-12: Phenom front end; find the underlying ATS from a job's Apply link
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (42 hits)
+  ats: phenom
+  ats_token: "https://talent.lowes.com/in/en"
   priority: high
 
 - name: "IBM India"
@@ -38,7 +38,7 @@
   careers_url: "https://www.ibm.com/careers"
   location_check: confirmed
   fresher_note: "Runs entry-level / associate hiring for graduates"
-  # lookup 2026-12-12: own portal; no ATS link in page
+  # lookup 2026-12-12: custom portal backed by IBM's private search API; page timed out headless
   ats: TODO
   ats_token: TODO
   priority: high
@@ -58,7 +58,7 @@
   careers_url: "https://careers.cognizant.com"
   location_check: tenant_list
   fresher_note: "Large fresher/off-campus intake"
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: careers site timed out / rendered no job links headless
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -78,7 +78,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://www.nokia.com/about-us/careers/"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: Oracle Recruiting Cloud (fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com, CX_1) but locations are country-level only, so Bengaluru jobs can't be selected
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -88,7 +88,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://jobs.harman.com"
   location_check: tenant_list
-  # lookup 2026-12-12: Avature portal -> generic_html
+  # lookup 2026-12-12: Avature portal; search page rendered no job links in a headless browser
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -98,7 +98,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://www.nxp.com/company/about-nxp/careers:CAREERS"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: no reachable careers job board found
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -118,29 +118,17 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://gf.com/careers/"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: no reachable careers job board found
   ats: TODO
   ats_token: TODO
   priority: low
-
-- name: "Oracle Health (formerly Cerner)"
-  area: manyata
-  campus: "Embassy Manyata Business Park"
-  careers_url: "https://careers.oracle.com"
-  location_check: tenant_list
-  # lookup 2026-12-12: posts on Oracle's main site (CX_45001), so its jobs already come in under the Oracle entry; leave pending or delete
-  ats: TODO
-  ats_token: TODO
-  priority: low
-
-# ───────────────────────── WHITEFIELD (ITPL / EPIP) ─────────────────────────
 
 - name: "SAP Labs India"
   area: whitefield
   campus: "EPIP Zone"
   careers_url: "https://jobs.sap.com"
   location_check: confirmed
-  # lookup 2026-12-12: SuccessFactors (jobs.sap.com) -> generic_html
+  # lookup 2026-12-12: SuccessFactors site blocks headless browsers (no job links rendered); needs a manual check
   ats: TODO
   ats_token: TODO
   priority: high
@@ -148,21 +136,21 @@
 - name: "GE Aerospace (John F. Welch Technology Centre)"
   area: whitefield
   campus: "EPIP Zone"
-  careers_url: "https://careers.geaerospace.com"
+  careers_url: "https://careers.geaerospace.com/global/en"
   location_check: confirmed
-  # lookup 2026-12-12: Phenom front end; check a job's Apply link
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (4 hits)
+  ats: phenom
+  ats_token: "https://careers.geaerospace.com/global/en"
   priority: medium
 
 - name: "GE HealthCare"
   area: whitefield
   campus: "EPIP Zone (JFWTC)"
-  careers_url: "https://careers.gehealthcare.com"
+  careers_url: "https://careers.gehealthcare.com/global/en"
   location_check: tenant_list
-  # lookup 2026-12-12: Phenom front end; check a job's Apply link
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (132 hits)
+  ats: phenom
+  ats_token: "https://careers.gehealthcare.com/global/en"
   priority: medium
 
 - name: "Oracle"
@@ -180,7 +168,7 @@
   campus: "Divyasree Technopark (also Pritech Park, Bellandur)"
   careers_url: "https://www.amazon.jobs"
   location_check: confirmed
-  # lookup 2026-12-12: own portal (amazon.jobs) -> generic_html
+  # lookup 2026-12-12: custom portal (atoz.amazon) with a private search API; no public endpoint
   ats: TODO
   ats_token: TODO
   priority: high
@@ -202,7 +190,7 @@
   careers_url: "https://www.tcs.com/careers"
   location_check: tenant_list
   fresher_note: "Freshers apply via TCS NextStep portal / National Qualifier Test"
-  # lookup 2026-12-12: own portal (TCS iBegin) -> generic_html
+  # lookup 2026-12-12: TCS iBegin portal needs a login to browse jobs
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -212,9 +200,9 @@
   campus: "Whitefield"
   careers_url: "https://jobs.dell.com"
   location_check: tenant_list
-  # lookup 2026-12-12: own portal (jobs.dell.com) -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Oracle API returned 78 Bengaluru jobs (jobs.dell.com redirects here)
+  ats: oracle
+  ats_token: { host: "iawmqy.fa.ocs.oraclecloud.com", site: "careers" }
   priority: medium
 
 - name: "Schneider Electric"
@@ -222,7 +210,7 @@
   campus: "Whitefield"
   careers_url: "https://careers.se.com"
   location_check: tenant_list
-  # lookup 2026-12-12: page links Taleo/iCIMS; confirm from a job's Apply link
+  # lookup 2026-12-12: careers site rendered no job links headless
   ats: TODO
   ats_token: TODO
   priority: low
@@ -234,7 +222,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.flipkartcareers.com"
   location_check: confirmed
-  # lookup 2026-12-12: own portal -> generic_html
+  # lookup 2026-12-12: custom portal; rendered no job links headless
   ats: TODO
   ats_token: TODO
   priority: high
@@ -242,11 +230,11 @@
 - name: "Cisco"
   area: bellandur
   campus: "Embassy Tech Village"
-  careers_url: "https://jobs.cisco.com"
+  careers_url: "https://careers.cisco.com/global/en"
   location_check: confirmed
-  # lookup 2026-12-12: Phenom front end; check a job's Apply link
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (347 hits)
+  ats: phenom
+  ats_token: "https://careers.cisco.com/global/en"
   priority: high
 
 - name: "Fractal Analytics"
@@ -255,9 +243,9 @@
   careers_url: "https://fractal.ai/careers"
   location_check: tenant_list
   fresher_note: "AI/analytics firm; strong fit for DS/ML roles"
-  # lookup 2026-12-12: Workday tenant fractal.wd1, site name capitalisation unconfirmed (try Careers)
-  ats: TODO
-  ats_token: TODO
+  # Workday site confirmed by loading the careers page in a browser 2026-12-12; API check pending (Workday was rate-limiting this machine)
+  ats: workday
+  ats_token: { tenant: "fractal", site: "Careers", host: "wd1" }
   priority: high
 
 - name: "CitiusTech"
@@ -266,7 +254,7 @@
   careers_url: "https://www.citiustech.com/careers"
   location_check: confirmed
   fresher_note: "Runs AI / Healthcare Data academies for new talent"
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: no job board found on the careers page
   ats: TODO
   ats_token: TODO
   priority: high
@@ -284,11 +272,14 @@
 - name: "Moody's"
   area: bellandur
   campus: "Embassy Tech Village"
-  careers_url: "https://careers.moodys.com"
+  careers_url: "https://careers.moodys.com/en/location/bangalore-jobs/49841/1269750-1267701-1277333/4"
   location_check: tenant_list
-  # lookup 2026-12-12: SuccessFactors -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # Radancy site in front of SuccessFactors; selectors checked 2026-12-12 (first results page only)
+  ats: generic_html
+  selectors:
+    job: "li.search-results-list__item"
+    title: "a.search-results-list__job-link"
+    link: "a.search-results-list__job-link"
   priority: medium
 
 - name: "Wells Fargo"
@@ -296,7 +287,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.wellsfargojobs.com"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: careers site timed out / rendered no job links headless
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -304,11 +295,11 @@
 - name: "Eli Lilly"
   area: bellandur
   campus: "Embassy Tech Village"
-  careers_url: "https://careers.lilly.com"
+  careers_url: "https://careers.lilly.com/us/en"
   location_check: confirmed
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (12 hits)
+  ats: phenom
+  ats_token: "https://careers.lilly.com/us/en"
   priority: medium
 
 - name: "CSG"
@@ -316,19 +307,19 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.csgi.com/careers/"
   location_check: confirmed
-  # lookup 2026-12-12: Workday tenant csgi.wd5; site name from the careers page did not return jobs. Open a job and copy the site from its URL
-  ats: TODO
-  ats_token: TODO
+  # Workday site confirmed by loading the careers page in a browser 2026-12-12; API check pending (Workday was rate-limiting this machine)
+  ats: workday
+  ats_token: { tenant: "csgi", site: "CSGCareers", host: "wd5" }
   priority: low
 
 - name: "Quest Global"
   area: bellandur
   campus: "Embassy Tech Village"
-  careers_url: "https://www.quest-global.com/careers/"
+  careers_url: "https://careers.quest-global.com/global/en"
   location_check: tenant_list
-  # lookup 2026-12-12: Phenom front end; check a job's Apply link
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Phenom page lists Bengaluru jobs (922 hits)
+  ats: phenom
+  ats_token: "https://careers.quest-global.com/global/en"
   priority: low
 
 - name: "Northern Trust"
@@ -336,9 +327,9 @@
   campus: "RMZ Ecospace, Campus 1C"
   careers_url: "https://careers.northerntrust.com"
   location_check: confirmed
-  # lookup 2026-12-12: Workday tenant ntrs.wd1; site name from the careers page did not return jobs. Open a job and copy the site from its URL
-  ats: TODO
-  ats_token: TODO
+  # Workday site confirmed by loading the careers page in a browser 2026-12-12; API check pending (Workday was rate-limiting this machine)
+  ats: workday
+  ats_token: { tenant: "ntrs", site: "northerntrust", host: "wd1" }
   priority: medium
 
 - name: "Intel"
@@ -389,7 +380,7 @@
   campus: "Prestige Tech Park"
   careers_url: "https://altair.com/careers"
   location_check: confirmed
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: acquired by Siemens; altair.com/careers now redirects to jobs.sw.siemens.com (no supported API found)
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -397,22 +388,25 @@
 - name: "Ericsson"
   area: marathahalli
   campus: "Prestige Tech Park"
-  careers_url: "https://www.ericsson.com/en/careers"
+  careers_url: "https://jobs.ericsson.com/careers"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Eightfold API listed 64 Bengaluru jobs
+  ats: eightfold
+  ats_token: { host: "jobs.ericsson.com", domain: "ericsson.com" }
   priority: medium
 
 - name: "Wipro"
   area: marathahalli
   campus: "Prestige Tech Park"
-  careers_url: "https://careers.wipro.com"
+  careers_url: "https://careers.wipro.com/search/?q=&locationsearch=bengaluru"
   location_check: tenant_list
   fresher_note: "Large fresher intake via Elite/WILP national hiring"
-  # lookup 2026-12-12: SuccessFactors -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # SuccessFactors career site; selectors checked 2026-12-12 (first results page only)
+  ats: generic_html
+  selectors:
+    job: "li[class*='JobsList_jobCard']"
+    title: "a.jobCardTitle"
+    link: "a.jobCardTitle"
   priority: medium
 
 - name: "Capgemini"
@@ -421,7 +415,7 @@
   careers_url: "https://www.capgemini.com/in-en/careers/"
   location_check: tenant_list
   fresher_note: "Large fresher/off-campus intake"
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: custom JSON API (cg-jobstream-api) used only by its front end; not a public endpoint
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -431,7 +425,7 @@
   campus: "Prestige Tech Park"
   careers_url: "https://www2.deloitte.com/in/en/careers.html"
   location_check: tenant_list
-  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
+  # lookup 2026-12-12: no job board link found on the careers page
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -441,7 +435,7 @@
   campus: "Listed at Prestige Tech Park; main Bengaluru campus is in Mahadevapura (near Whitefield)"
   careers_url: "https://www.google.com/about/careers/applications/"
   location_check: tenant_list
-  # lookup 2026-12-12: own portal -> generic_html
+  # lookup 2026-12-12: custom portal; job cards load through a private API, not a public endpoint
   ats: TODO
   ats_token: TODO
   priority: high

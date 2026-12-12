@@ -8,6 +8,8 @@ Kosply is a job-search agent for entry-level engineers in Bengaluru. It finds fr
 
 > **Project status: alpha.** Every stage of the pipeline is built and tested: discovery, LLM analysis and scoring, truthful tailoring, Telegram approvals, auto and assisted applying, inbox matching and tracking. It has not yet run against real postings with a real profile, and most of the company registry still needs ATS details. Keep `KOSPLY_DRY_RUN=true` until you have checked a few dry runs. See the [Roadmap](#roadmap).
 
+> **New here?** Follow [SETUP.md](SETUP.md) for step-by-step setup after cloning.
+
 ---
 
 ## Table of Contents
@@ -375,6 +377,8 @@ To identify a company's ATS, look at its careers URL:
 | `jobs.smartrecruiters.com`, `careers.smartrecruiters.com` | `smartrecruiters` |
 | `*.myworkdayjobs.com` | `workday` |
 | `*.oraclecloud.com/hcmUI/CandidateExperience/.../sites/CX_123` | `oracle` (token `{host, site}`) |
+| Phenom sites (`.../global/en/search-results`, page source has `phApp.ddo`) | `phenom` (token: site base, e.g. `https://careers.cisco.com/global/en`) |
+| Eightfold sites (`/careers?...`, requests to `/api/pcsx/`) | `eightfold` (token `{host, domain}`) |
 | Darwinbox, Keka, Zoho Recruit, SuccessFactors, Taleo, iCIMS, Avature | `generic_html` |
 
 For `generic_html`, add CSS selectors so the adapter can read the careers page:
@@ -411,11 +415,13 @@ class DiscoveryAdapter(Protocol):
 | SmartRecruiters | `GET https://api.smartrecruiters.com/v1/companies/{id}/postings` |
 | Workday | `POST https://{tenant}.{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` |
 | Oracle Recruiting Cloud | `GET https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?finder=findReqs;siteNumber={site},locationId=...` |
+| Phenom | `GET {base}/search-results?keywords={city}` and `{base}/job/{id}` (data embedded as `phApp.ddo`) |
+| Eightfold | `GET https://{host}/api/pcsx/search?domain={domain}&location={city}` |
 | Generic HTML | Playwright with CSS selectors defined in `companies.yaml` |
 
 `discovery/base.py` enforces these politeness rules:
 
-- Respect `robots.txt` for HTML pages.
+- Respect `robots.txt` for HTML pages and site APIs (RFC 9309: the longest matching rule wins).
 - Send at most one request per second per host, with jitter.
 - Send a descriptive User-Agent.
 - Fetch JD details only for new job IDs.
@@ -593,7 +599,7 @@ Conventions:
 ### Phase 1: Discovery and digest
 - [x] Config loading with pydantic
 - [x] SQLite models and `db init`
-- [ ] Initial company registry (30 companies): 42 drafted, 1 ready; the rest need `ats` / `ats_token` (manual lookup)
+- [x] Company registry: 56 companies ready; 17 pending, each with a note on why (no public endpoint, blocks headless browsers, or needs a login)
 - [x] Greenhouse, Lever and Workday adapters with fixture tests
 - [x] Deduplication and storage
 - [x] Rule-based fresher filter
@@ -619,7 +625,7 @@ Conventions:
 - [x] Google Sheets sync and `kosply status`
 
 ### Phase 5: Extensions
-- [x] Ashby and SmartRecruiters adapters; Darwinbox and others via `generic_html` selectors
+- [x] Ashby, SmartRecruiters, Oracle Recruiting Cloud, Phenom and Eightfold adapters; Darwinbox and others via `generic_html` selectors
 - [x] Turn LinkedIn/Naukri alert emails into leads for manual review
 - [x] Dashboard (static HTML, `kosply dashboard`)
 - [x] Interview preparation pack per application

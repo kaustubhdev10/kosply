@@ -11,7 +11,6 @@ import time
 from collections.abc import Collection
 from typing import Any, Protocol
 from urllib.parse import urlsplit
-from urllib.robotparser import RobotFileParser
 
 import httpx
 from pydantic import BaseModel, ConfigDict
@@ -87,7 +86,7 @@ class PoliteClient:
         self._max_retries = max_retries
         self._locks: dict[str, asyncio.Lock] = {}
         self._last: dict[str, float] = {}
-        self._robots: dict[str, RobotFileParser] = {}
+        self._robots: dict[str, Robots] = {}
 
     async def __aenter__(self) -> PoliteClient:
         return self
@@ -141,18 +140,79 @@ class PoliteClient:
         return (await self.request("POST", url, json=payload)).json()
 
     async def allowed_by_robots(self, url: str) -> bool:
-        """For HTML careers pages. JSON ATS APIs are public endpoints meant for this use."""
+        """For HTML careers pages and site APIs. JSON ATS APIs are public endpoints meant
+        for this use. Matching follows RFC 9309 (longest rule wins, Allow wins ties)."""
         parts = urlsplit(url)
         base = f"{parts.scheme}://{parts.netloc}"
-        parser = self._robots.get(base)
-        if parser is None:
-            parser = RobotFileParser()
+        robots = self._robots.get(base)
+        if robots is None:
             try:
                 resp = await self.request("GET", f"{base}/robots.txt")
-                parser.parse(resp.text.splitlines())
+                robots = Robots.parse(resp.text)
             except httpx.HTTPStatusError as e:
                 # 4xx: no robots.txt -> allowed. Otherwise be conservative.
-                deny_all = ["User-agent: *", "Disallow: /"]
-                parser.parse([] if e.response.status_code < 500 else deny_all)
-            self._robots[base] = parser
-        return parser.can_fetch(self._ua, url)
+                robots = Robots.parse(
+                    "" if e.response.status_code < 500 else "User-agent: *\nDisallow: /"
+                )
+            self._robots[base] = robots
+        path = parts.path or "/"
+        if parts.query:
+            path += "?" + parts.query
+        return robots.allowed(self._ua, path)
+
+
+class Robots:
+    """Minimal RFC 9309 robots.txt matcher (groups, '*' and '$' wildcards, longest match)."""
+
+    def __init__(self, groups: list[tuple[list[str], list[tuple[bool, str]]]]) -> None:
+        self._groups = groups
+
+    @classmethod
+    def parse(cls, text: str) -> Robots:
+        groups: list[tuple[list[str], list[tuple[bool, str]]]] = []
+        agents: list[str] = []
+        rules: list[tuple[bool, str]] = []
+        last_was_agent = False
+        for raw in text.splitlines():
+            line = raw.split("#", 1)[0].strip()
+            if ":" not in line:
+                continue
+            key, value = (x.strip() for x in line.split(":", 1))
+            key = key.lower()
+            if key == "user-agent":
+                if not last_was_agent and (agents or rules):
+                    groups.append((agents, rules))
+                    agents, rules = [], []
+                agents.append(value.lower())
+                last_was_agent = True
+            elif key in {"allow", "disallow"}:
+                last_was_agent = False
+                if value or key == "allow":
+                    rules.append((key == "allow", value))
+            else:
+                last_was_agent = False
+        if agents or rules:
+            groups.append((agents, rules))
+        return cls(groups)
+
+    def _rules_for(self, user_agent: str) -> list[tuple[bool, str]]:
+        token = user_agent.split("/", 1)[0].lower()
+        named = [r for a, r in self._groups if any(x != "*" and x in token for x in a)]
+        if named:
+            return [rule for rs in named for rule in rs]
+        return [rule for a, rs in self._groups if "*" in a for rule in rs]
+
+    @staticmethod
+    def _matches(pattern: str, path: str) -> bool:
+        anchored = pattern.endswith("$")
+        regex = re.escape(pattern.rstrip("$")).replace(r"\*", ".*")
+        return re.match(regex + ("$" if anchored else ""), path) is not None
+
+    def allowed(self, user_agent: str, path: str) -> bool:
+        best: tuple[int, bool] | None = None
+        for allow, pattern in self._rules_for(user_agent):
+            if pattern and self._matches(pattern, path):
+                key = (len(pattern), allow)
+                if best is None or key > best:
+                    best = key
+        return True if best is None else best[1]

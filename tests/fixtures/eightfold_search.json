@@ -1,0 +1,1 @@
+{"status": 200, "data": {"count": 2, "positions": [{"id": 11, "name": "Graduate Engineer", "locations": ["Bangalore,Karnataka,India"], "standardizedLocations": ["Bengaluru, KA, IN"], "workLocationOption": "hybrid", "positionUrl": "/careers/job/11"}, {"id": 12, "name": "Remote Analyst", "locations": ["Stockholm,Sweden"], "standardizedLocations": ["Stockholm, SE"]}]}}

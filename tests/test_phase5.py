@@ -100,3 +100,72 @@ async def test_oracle_lists_city_and_fetches_new_details(client: PoliteClient) -
     assert "Write Java" in jobs[0].description and "0-1 years" in jobs[0].description
     assert jobs[0].url.endswith("/sites/CX_1/job/2101")
     assert jobs[1].description == ""
+
+
+ROBOTS_OK = "User-agent: *\nDisallow: /\nAllow: /global\nAllow: /api/pcsx\n"
+
+
+async def test_phenom(client: PoliteClient) -> None:
+    from kosply.discovery.phenom import PhenomAdapter
+
+    from .conftest import FIXTURES
+
+    base = "https://careers.example.com/global/en"
+    company = _company("phenom", base)
+    with respx.mock as router:
+        router.get("https://careers.example.com/robots.txt").respond(text=ROBOTS_OK)
+        search = router.get(url__startswith=f"{base}/search-results").respond(
+            text=(FIXTURES / "phenom_search.html").read_text()
+        )
+        detail = router.get(f"{base}/job/R-1").respond(
+            text=(FIXTURES / "phenom_detail.html").read_text()
+        )
+        jobs = await PhenomAdapter(client, ["bengaluru"]).fetch_jobs(company)
+    assert search.called and detail.call_count == 1
+    assert [j.ats_job_id for j in jobs] == ["R-1"]  # Pune filtered out
+    assert jobs[0].title == "Associate Engineer"
+    assert jobs[0].location == "Bengaluru, Karnataka, India"
+    assert "0-1 years" in jobs[0].description and jobs[0].url == f"{base}/job/R-1"
+
+
+async def test_phenom_respects_robots(client: PoliteClient) -> None:
+    import pytest
+
+    from kosply.discovery.phenom import PhenomAdapter
+
+    with respx.mock as router:
+        router.get("https://careers.example.com/robots.txt").respond(
+            text="User-agent: *\nDisallow: /"
+        )
+        with pytest.raises(ValueError, match="robots"):
+            await PhenomAdapter(client, ["bengaluru"]).fetch_jobs(
+                _company("phenom", "https://careers.example.com/global/en")
+            )
+
+
+async def test_eightfold(client: PoliteClient) -> None:
+    from kosply.discovery.eightfold import EightfoldAdapter
+    from kosply.registry.loader import EightfoldToken
+
+    company = Company(
+        name="Eta",
+        area="bengaluru",
+        campus="x",
+        careers_url="https://jobs.eta.example/careers",  # type: ignore[arg-type]
+        ats="eightfold",
+        ats_token=EightfoldToken(host="jobs.eta.example", domain="eta.example"),
+    )
+    with respx.mock as router:
+        router.get("https://jobs.eta.example/robots.txt").respond(text=ROBOTS_OK)
+        router.get(url__startswith="https://jobs.eta.example/api/pcsx/search").respond(
+            json=load_fixture("eightfold_search.json")
+        )
+        detail = router.get(
+            url__startswith="https://jobs.eta.example/api/pcsx/position_details"
+        ).respond(json=load_fixture("eightfold_detail.json"))
+        jobs = await EightfoldAdapter(client, ["bengaluru", "bangalore"]).fetch_jobs(company)
+    assert detail.call_count == 1
+    assert [(j.ats_job_id, j.title) for j in jobs] == [("11", "Graduate Engineer")]
+    assert jobs[0].location == "Bangalore,Karnataka,India (hybrid)"
+    assert "5G software" in jobs[0].description
+    assert jobs[0].url == "https://jobs.eta.example/careers/job/11"

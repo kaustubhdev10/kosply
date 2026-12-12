@@ -143,3 +143,20 @@ def test_throttle_key_groups_workday_tenants() -> None:
     k = PoliteClient.throttle_key
     assert k("acme.wd5.myworkdayjobs.com") == k("beta.wd1.myworkdayjobs.com") == "myworkdayjobs.com"
     assert k("api.lever.co") == "lever.co"
+
+
+def test_robots_longest_match() -> None:
+    from kosply.discovery.base import Robots
+
+    r = Robots.parse(
+        "User-agent: *\nDisallow: /\nAllow: /$\nAllow: /api/pcsx\nDisallow: /api/pcsx/private\n"
+        "User-agent: BadBot\nDisallow: /\n"
+    )
+    ua = "KosplyBot/0.1 (polite)"
+    assert r.allowed(ua, "/api/pcsx/search?x=1")
+    assert r.allowed(ua, "/")
+    assert not r.allowed(ua, "/careers")
+    assert not r.allowed(ua, "/api/pcsx/private/1")
+    assert not r.allowed("BadBot/1", "/api/pcsx/search")
+    assert Robots.parse("").allowed(ua, "/anything")
+    assert not Robots.parse("User-agent: *\nDisallow: /*.pdf$").allowed(ua, "/a/b.pdf")
