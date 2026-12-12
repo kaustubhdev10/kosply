@@ -10,10 +10,10 @@ from pydantic import BaseModel, ConfigDict, HttpUrl, TypeAdapter, model_validato
 
 from kosply.config import CONFIG_DIR
 
-Area = Literal["whitefield", "marathahalli", "bellandur", "manyata"]
+Area = Literal["whitefield", "marathahalli", "bellandur", "manyata", "bengaluru"]
 Ats = Literal["greenhouse", "lever", "ashby", "smartrecruiters", "workday", "generic_html"]
 Priority = Literal["high", "medium", "low"]
-LocationCheck = Literal["confirmed", "tenant_list"]
+LocationCheck = Literal["confirmed", "tenant_list", "hiring"]
 TODO = "TODO"
 
 

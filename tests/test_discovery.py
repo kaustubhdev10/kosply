@@ -137,3 +137,9 @@ async def test_failed_company_does_not_close_jobs(
 @pytest.mark.live
 async def test_live_greenhouse_smoke() -> None:  # pragma: no cover
     pytest.skip("live tests are opt-in")
+
+
+def test_throttle_key_groups_workday_tenants() -> None:
+    k = PoliteClient.throttle_key
+    assert k("acme.wd5.myworkdayjobs.com") == k("beta.wd1.myworkdayjobs.com") == "myworkdayjobs.com"
+    assert k("api.lever.co") == "lever.co"

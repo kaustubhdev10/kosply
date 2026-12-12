@@ -17,6 +17,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://indiajobs.target.com"
   location_check: confirmed
+  # lookup 2026-12-12: Workday tenant target.wd5; site name from the careers page did not return jobs. Open a job and copy the site from its URL
   ats: TODO
   ats_token: TODO
   priority: high
@@ -26,6 +27,7 @@
   campus: "Embassy Manyata Business Park (Willow L2)"
   careers_url: "https://talent.lowes.com"
   location_check: confirmed
+  # lookup 2026-12-12: Phenom front end; find the underlying ATS from a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: high
@@ -36,6 +38,7 @@
   careers_url: "https://www.ibm.com/careers"
   location_check: confirmed
   fresher_note: "Runs entry-level / associate hiring for graduates"
+  # lookup 2026-12-12: own portal; no ATS link in page
   ats: TODO
   ats_token: TODO
   priority: high
@@ -55,6 +58,7 @@
   careers_url: "https://careers.cognizant.com"
   location_check: tenant_list
   fresher_note: "Large fresher/off-campus intake"
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -64,8 +68,9 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://www.careers.philips.com"
   location_check: tenant_list
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Workday API returned Bengaluru jobs
+  ats: workday
+  ats_token: { tenant: "philips", site: "jobs-and-careers", host: "wd3" }
   priority: medium
 
 - name: "Nokia"
@@ -73,6 +78,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://www.nokia.com/about-us/careers/"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -82,6 +88,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://jobs.harman.com"
   location_check: tenant_list
+  # lookup 2026-12-12: Avature portal -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -91,6 +98,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://www.nxp.com/company/about-nxp/careers:CAREERS"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -100,8 +108,9 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://careers.rolls-royce.com"
   location_check: tenant_list
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Workday API returned Bengaluru jobs
+  ats: workday
+  ats_token: { tenant: "rollsroyce", site: "professional", host: "wd3" }
   priority: low
 
 - name: "GlobalFoundries"
@@ -109,6 +118,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://gf.com/careers/"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: low
@@ -118,6 +128,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://careers.oracle.com"
   location_check: tenant_list
+  # lookup 2026-12-12: Oracle Recruiting Cloud -> generic_html (or a future oracle_hcm adapter)
   ats: TODO
   ats_token: TODO
   priority: low
@@ -129,6 +140,7 @@
   campus: "EPIP Zone"
   careers_url: "https://jobs.sap.com"
   location_check: confirmed
+  # lookup 2026-12-12: SuccessFactors (jobs.sap.com) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: high
@@ -138,6 +150,7 @@
   campus: "EPIP Zone"
   careers_url: "https://careers.geaerospace.com"
   location_check: confirmed
+  # lookup 2026-12-12: Phenom front end; check a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -147,6 +160,7 @@
   campus: "EPIP Zone (JFWTC)"
   careers_url: "https://careers.gehealthcare.com"
   location_check: tenant_list
+  # lookup 2026-12-12: Phenom front end; check a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -156,6 +170,7 @@
   campus: "Gopalan Global Axis, EPIP Zone"
   careers_url: "https://careers.oracle.com"
   location_check: tenant_list
+  # lookup 2026-12-12: Oracle Recruiting Cloud -> generic_html (or a future oracle_hcm adapter)
   ats: TODO
   ats_token: TODO
   priority: high
@@ -165,6 +180,7 @@
   campus: "Divyasree Technopark (also Pritech Park, Bellandur)"
   careers_url: "https://www.amazon.jobs"
   location_check: confirmed
+  # lookup 2026-12-12: own portal (amazon.jobs) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: high
@@ -175,8 +191,9 @@
   careers_url: "https://www.accenture.com/in-en/careers"
   location_check: confirmed
   fresher_note: "Large fresher/off-campus intake"
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Workday API returned Bengaluru jobs
+  ats: workday
+  ats_token: { tenant: "accenture", site: "AccentureCareers", host: "wd103" }
   priority: medium
 
 - name: "TCS"
@@ -185,6 +202,7 @@
   careers_url: "https://www.tcs.com/careers"
   location_check: tenant_list
   fresher_note: "Freshers apply via TCS NextStep portal / National Qualifier Test"
+  # lookup 2026-12-12: own portal (TCS iBegin) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -194,6 +212,7 @@
   campus: "Whitefield"
   careers_url: "https://jobs.dell.com"
   location_check: tenant_list
+  # lookup 2026-12-12: own portal (jobs.dell.com) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -203,6 +222,7 @@
   campus: "Whitefield"
   careers_url: "https://careers.se.com"
   location_check: tenant_list
+  # lookup 2026-12-12: page links Taleo/iCIMS; confirm from a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: low
@@ -214,6 +234,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.flipkartcareers.com"
   location_check: confirmed
+  # lookup 2026-12-12: own portal -> generic_html
   ats: TODO
   ats_token: TODO
   priority: high
@@ -223,6 +244,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://jobs.cisco.com"
   location_check: confirmed
+  # lookup 2026-12-12: Phenom front end; check a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: high
@@ -233,6 +255,7 @@
   careers_url: "https://fractal.ai/careers"
   location_check: tenant_list
   fresher_note: "AI/analytics firm; strong fit for DS/ML roles"
+  # lookup 2026-12-12: Workday tenant fractal.wd1, site name capitalisation unconfirmed (try Careers)
   ats: TODO
   ats_token: TODO
   priority: high
@@ -243,6 +266,7 @@
   careers_url: "https://www.citiustech.com/careers"
   location_check: confirmed
   fresher_note: "Runs AI / Healthcare Data academies for new talent"
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: high
@@ -252,6 +276,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.exlservice.com/careers"
   location_check: tenant_list
+  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_2) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -261,6 +286,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://careers.moodys.com"
   location_check: tenant_list
+  # lookup 2026-12-12: SuccessFactors -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -270,6 +296,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.wellsfargojobs.com"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -279,6 +306,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://careers.lilly.com"
   location_check: confirmed
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -288,6 +316,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.csgi.com/careers/"
   location_check: confirmed
+  # lookup 2026-12-12: Workday tenant csgi.wd5; site name from the careers page did not return jobs. Open a job and copy the site from its URL
   ats: TODO
   ats_token: TODO
   priority: low
@@ -297,6 +326,7 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.quest-global.com/careers/"
   location_check: tenant_list
+  # lookup 2026-12-12: Phenom front end; check a job's Apply link
   ats: TODO
   ats_token: TODO
   priority: low
@@ -306,6 +336,7 @@
   campus: "RMZ Ecospace, Campus 1C"
   careers_url: "https://careers.northerntrust.com"
   location_check: confirmed
+  # lookup 2026-12-12: Workday tenant ntrs.wd1; site name from the careers page did not return jobs. Open a job and copy the site from its URL
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -315,8 +346,9 @@
   campus: "RMZ Ecospace"
   careers_url: "https://jobs.intel.com"
   location_check: tenant_list
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Workday API returned Bengaluru jobs
+  ats: workday
+  ats_token: { tenant: "intel", site: "External", host: "wd1" }
   priority: high
 
 - name: "Shell"
@@ -324,8 +356,9 @@
   campus: "RMZ Ecospace (also Whitefield)"
   careers_url: "https://www.shell.com/careers"
   location_check: tenant_list
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Workday API returned Bengaluru jobs
+  ats: workday
+  ats_token: { tenant: "shell", site: "ShellCareers", host: "wd3" }
   priority: medium
 
 - name: "KPMG India"
@@ -333,6 +366,7 @@
   campus: "RMZ Ecospace"
   careers_url: "https://kpmg.com/in/en/careers.html"
   location_check: tenant_list
+  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_3) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: low
@@ -345,6 +379,7 @@
   careers_url: "https://careers.jpmorgan.com"
   location_check: tenant_list
   fresher_note: "Runs graduate software engineering programs"
+  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_1001) -> generic_html
   ats: TODO
   ats_token: TODO
   priority: high
@@ -354,6 +389,7 @@
   campus: "Prestige Tech Park"
   careers_url: "https://altair.com/careers"
   location_check: confirmed
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -363,6 +399,7 @@
   campus: "Prestige Tech Park"
   careers_url: "https://www.ericsson.com/en/careers"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -373,6 +410,7 @@
   careers_url: "https://careers.wipro.com"
   location_check: tenant_list
   fresher_note: "Large fresher intake via Elite/WILP national hiring"
+  # lookup 2026-12-12: SuccessFactors -> generic_html
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -383,6 +421,7 @@
   careers_url: "https://www.capgemini.com/in-en/careers/"
   location_check: tenant_list
   fresher_note: "Large fresher/off-campus intake"
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -392,6 +431,7 @@
   campus: "Prestige Tech Park"
   careers_url: "https://www2.deloitte.com/in/en/careers.html"
   location_check: tenant_list
+  # lookup 2026-12-12: no ATS found in page HTML (page is JS-rendered or blocks scripts); check manually
   ats: TODO
   ats_token: TODO
   priority: medium
@@ -401,6 +441,299 @@
   campus: "Listed at Prestige Tech Park; main Bengaluru campus is in Mahadevapura (near Whitefield)"
   careers_url: "https://www.google.com/about/careers/applications/"
   location_check: tenant_list
+  # lookup 2026-12-12: own portal -> generic_html
   ats: TODO
   ats_token: TODO
   priority: high
+
+# ───────────────────────── OTHER BENGALURU (added 2026-12-12) ─────────────────────────
+# location_check: hiring = the ATS API showed open Bengaluru roles on 2026-12-12 (count in comment).
+# Campus not pinned down; fill it in if you care about commute.
+
+- name: "Razorpay"  # 14 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "razorpaysoftwareprivatelimited"
+  priority: medium
+
+- name: "CRED"  # 3 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.lever.co/cred"
+  location_check: hiring
+  ats: lever
+  ats_token: "cred"
+  priority: medium
+
+- name: "Meesho"  # 59 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.lever.co/meesho"
+  location_check: hiring
+  ats: lever
+  ats_token: "meesho"
+  priority: medium
+
+- name: "Zeta"  # 13 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.lever.co/zeta"
+  location_check: hiring
+  ats: lever
+  ats_token: "zeta"
+  priority: medium
+
+- name: "Mindtickle"  # 8 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.lever.co/mindtickle"
+  location_check: hiring
+  ats: lever
+  ats_token: "mindtickle"
+  priority: medium
+
+- name: "Stripe"  # 50 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/stripe"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "stripe"
+  priority: medium
+
+- name: "Databricks"  # 33 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/databricks"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "databricks"
+  priority: medium
+
+- name: "Rubrik"  # 31 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/rubrik"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "rubrik"
+  priority: medium
+
+- name: "MongoDB"  # 19 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/mongodb"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "mongodb"
+  priority: medium
+
+- name: "Elastic"  # 4 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/elastic"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "elastic"
+  priority: medium
+
+- name: "Okta"  # 100 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/okta"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "okta"
+  priority: medium
+
+- name: "Glean"  # 15 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/gleanwork"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "gleanwork"
+  priority: medium
+
+- name: "HackerRank"  # 17 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/hackerrank"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "hackerrank"
+  priority: medium
+
+- name: "Sarvam AI"  # 34 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.ashbyhq.com/sarvam"
+  location_check: hiring
+  ats: ashby
+  ats_token: "sarvam"
+  priority: medium
+
+- name: "Freshworks"  # 6 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.smartrecruiters.com/Freshworks"
+  location_check: hiring
+  ats: smartrecruiters
+  ats_token: "Freshworks"
+  priority: medium
+
+- name: "Bosch"  # 100 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.smartrecruiters.com/BoschGroup"
+  location_check: hiring
+  ats: smartrecruiters
+  ats_token: "BoschGroup"
+  priority: medium
+
+- name: "Zscaler"  # 74 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/zscaler"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "zscaler"
+  priority: medium
+
+- name: "Toast"  # 7 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/toast"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "toast"
+  priority: medium
+
+- name: "Samsara"  # 5 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/samsara"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "samsara"
+  priority: medium
+
+- name: "Pure Storage"  # 67 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/purestorage"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "purestorage"
+  priority: medium
+
+- name: "Netskope"  # 10 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/netskope"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "netskope"
+  priority: medium
+
+- name: "Groww"  # 10 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/groww"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "groww"
+  priority: medium
+
+- name: "Observe.AI"  # 4 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/observeai"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "observeai"
+  priority: medium
+
+- name: "InMobi"  # 36 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/inmobi"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "inmobi"
+  priority: medium
+
+- name: "Snowflake"  # 6 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.ashbyhq.com/snowflake"
+  location_check: hiring
+  ats: ashby
+  ats_token: "snowflake"
+  priority: medium
+
+- name: "Datadog"  # 5 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/datadog"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "datadog"
+  priority: medium
+
+- name: "Coupang"  # 28 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/coupang"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "coupang"
+  priority: medium
+
+- name: "Harness"  # 9 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/harnessinc"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "harnessinc"
+  priority: medium
+
+- name: "GitLab"  # 11 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://job-boards.greenhouse.io/gitlab"
+  location_check: hiring
+  ats: greenhouse
+  ats_token: "gitlab"
+  priority: medium
+
+- name: "Western Digital"  # 7 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.smartrecruiters.com/WesternDigital"
+  location_check: hiring
+  ats: smartrecruiters
+  ats_token: "WesternDigital"
+  priority: medium
+
+- name: "Continental"  # 4 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.smartrecruiters.com/Continental"
+  location_check: hiring
+  ats: smartrecruiters
+  ats_token: "Continental"
+  priority: medium
+
+- name: "Hevo Data"  # 34 Bengaluru openings
+  area: bengaluru
+  campus: "Bengaluru"
+  careers_url: "https://jobs.lever.co/hevodata"
+  location_check: hiring
+  ats: lever
+  ats_token: "hevodata"
+  priority: medium

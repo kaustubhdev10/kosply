@@ -95,7 +95,15 @@ class PoliteClient:
     async def __aexit__(self, *exc: object) -> None:
         await self._client.aclose()
 
+    @staticmethod
+    def throttle_key(host: str) -> str:
+        """Hosts sharing a parent domain share one rate limit: every Workday tenant
+        (acme.wd5.myworkdayjobs.com, ...) sits behind the same edge and rate-limits together."""
+        parts = host.lower().split(":")[0].split(".")
+        return ".".join(parts[-2:]) if len(parts) > 2 else ".".join(parts)
+
     async def _throttle(self, host: str) -> None:
+        host = self.throttle_key(host)
         lock = self._locks.setdefault(host, asyncio.Lock())
         async with lock:
             wait = self._last.get(host, 0.0) + self._min_interval - time.monotonic()
