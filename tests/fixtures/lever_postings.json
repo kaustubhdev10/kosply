@@ -1,0 +1,10 @@
+[
+  {"id": "a1b2c3", "text": "Associate Engineer - ML", "hostedUrl": "https://jobs.lever.co/beta/a1b2c3",
+   "categories": {"location": "Bangalore", "commitment": "Full-time", "team": "AI", "allLocations": ["Bangalore"]},
+   "workplaceType": "hybrid",
+   "descriptionPlain": "Join our ML platform team.",
+   "lists": [{"text": "Requirements", "content": "<li>B.Tech 2025/2026 graduates</li><li>PyTorch basics</li>"}],
+   "additionalPlain": "Equal opportunity employer."},
+  {"id": "d4e5f6", "text": "Data Analyst", "hostedUrl": "https://jobs.lever.co/beta/d4e5f6",
+   "categories": {"location": "Pune"}, "descriptionPlain": "Dashboards.", "lists": []}
+]

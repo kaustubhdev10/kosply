@@ -1,0 +1,7 @@
+{"apiVersion": "1", "jobs": [
+ {"id": "a-1", "title": "Software Engineer I ", "jobUrl": "https://jobs.ashbyhq.com/delta/a-1",
+  "location": "Bengaluru", "secondaryLocations": [{"location": "Remote - India"}],
+  "workplaceType": "Hybrid", "isListed": true,
+  "descriptionHtml": "<p>Python and SQL.</p><ul><li>0-1 years</li></ul>"},
+ {"id": "a-2", "title": "Hidden", "jobUrl": "https://jobs.ashbyhq.com/delta/a-2", "isListed": false}
+]}

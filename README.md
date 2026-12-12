@@ -2,11 +2,11 @@
 
 Kosply is a job-search agent for entry-level engineers in Bengaluru. It finds fresher openings in software development, machine learning, data science and AI at companies in Whitefield, Marathahalli, Bellandur and Manyata Tech Park. It then tailors your resume for each role using only facts you supplied, applies after you approve, and checks that each company acknowledged the application.
 
-![Status](https://img.shields.io/badge/status-pre--alpha-orange)
+![Status](https://img.shields.io/badge/status-alpha-yellow)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-> **Project status: pre-alpha.** The repository has its package layout, configuration, tooling and templates in place. The feature modules under `src/kosply/` are still empty, and the CLI exposes only `--help`. This document describes the target design. The [Roadmap](#roadmap) shows what is done and what is next.
+> **Project status: alpha.** Every stage of the pipeline is built and tested: discovery, LLM analysis and scoring, truthful tailoring, Telegram approvals, auto and assisted applying, inbox matching and tracking. It has not yet run against real postings with a real profile, and most of the company registry still needs ATS details. Keep `KOSPLY_DRY_RUN=true` until you have checked a few dry runs. See the [Roadmap](#roadmap).
 
 ---
 
@@ -109,7 +109,7 @@ Each stage reads from and writes to the database, so you can run, re-run and tes
 | HTML parsing | `selectolax`, `beautifulsoup4` |
 | Browser automation | Playwright (Chromium) |
 | Database | SQLite via `SQLModel` |
-| LLM | `anthropic` SDK behind a provider-agnostic client in `src/kosply/llm/client.py` |
+| LLM | Gemini (REST via `httpx`) behind a provider-agnostic client in `src/kosply/llm/client.py` |
 | Validation and settings | `pydantic` v2, `pydantic-settings` |
 | Resume rendering | [Typst](https://typst.app) |
 | Approvals and alerts | Telegram Bot API (`python-telegram-bot`) |
@@ -139,6 +139,7 @@ kosply/
 ├── src/kosply/
 │   ├── cli.py                    # Typer entry point (`kosply`)
 │   ├── config.py                 # Settings and env loading
+│   ├── profile.py                # Master profile and answer bank models
 │   ├── db/                       # SQLModel models and session
 │   ├── registry/                 # companies.yaml loader and validator
 │   ├── discovery/                # ATS adapters and runner
@@ -148,7 +149,7 @@ kosply/
 │   ├── apply/                    # Auto and assisted appliers
 │   ├── notify/                   # Email, Telegram, WhatsApp
 │   ├── inbox/                    # Gmail client, classifier, matcher
-│   ├── tracker/                  # Google Sheets sync
+│   ├── tracker/                  # Status rows, Google Sheets sync, HTML dashboard
 │   ├── llm/                      # LLM client and versioned prompts
 │   └── scheduler.py
 ├── tests/                        # pytest suite and fixtures
@@ -242,7 +243,7 @@ which python                          # should end in kosply/.venv/bin/python
 uv pip check                          # or: pip check
 
 # 3. Core imports resolve
-python -c "import anthropic, httpx, playwright, pydantic, sqlmodel, telegram, gspread, apscheduler, typer; print('imports ok')"
+python -c "import httpx, playwright, pydantic, sqlmodel, telegram, gspread, apscheduler, typer; print('imports ok')"
 
 # 4. Entry point is installed
 kosply --help
@@ -266,7 +267,7 @@ pytest -q
 - [ ] `secrets/google_credentials.json` is present if you use Gmail or Sheets.
 - [ ] `git status` shows no files from `data/`, `secrets/` or personal config.
 
-> **Note:** the test files are placeholders right now, so `pytest -q` reports `no tests ran` and exits with code 5. That is expected until the Phase 1 tests are written.
+> **Note:** `pytest -q` runs the Phase 1 suite offline against recorded fixtures. Tests marked `live` are skipped.
 
 ### Troubleshooting
 
@@ -288,8 +289,9 @@ The template is in `.env.example`.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Yes (LLM stages) | API key for the LLM client |
-| `LLM_MODEL` | Yes (LLM stages) | Model ID used for parsing, scoring and tailoring |
+| `GEMINI_API_KEY` | Yes (LLM stages) | Gemini API key (free from Google AI Studio) |
+| `LLM_RPM` | No | Client-side request cap per minute (default 10) |
+| `LLM_MODEL` | No | Gemini model ID (default `gemini-2.5-flash`) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Yes (approvals) | Telegram bot credentials |
 | `GOOGLE_CREDENTIALS_FILE`, `GOOGLE_TOKEN_FILE` | Yes (Gmail) | OAuth client file and stored token |
 | `NOTIFY_EMAIL_TO` | Yes (email) | Recipient for confirmation emails |
@@ -373,6 +375,18 @@ To identify a company's ATS, look at its careers URL:
 | `jobs.smartrecruiters.com`, `careers.smartrecruiters.com` | `smartrecruiters` |
 | `*.myworkdayjobs.com` | `workday` |
 | Darwinbox, Keka, Zoho Recruit, SuccessFactors, Taleo, iCIMS | `generic_html` |
+
+For `generic_html`, add CSS selectors so the adapter can read the careers page:
+
+```yaml
+  ats: generic_html
+  selectors:
+    job: ".job-card"                 # one element per job (required)
+    title: ".job-title"              # inside the job element (required)
+    link: "a"                        # inside the job element (default "a")
+    location: ".job-location"        # optional
+    description: ".job-description"  # on the job's own page (default: whole page text)
+```
 
 A list of 80–150 companies is a good target.
 
@@ -500,21 +514,25 @@ Event(id, entity, entity_id, type, payload_json, created_at)
 
 ## CLI Reference
 
-> These commands are planned and not implemented yet. Today `kosply --help` is the only working command.
 
 ```bash
 kosply db init                      # Create database tables
 kosply registry validate            # Validate companies.yaml
 kosply auth google                  # Run the Google OAuth flow
 kosply discover [--company NAME] [--dry-run]
-kosply analyze                      # Parse, filter and score new jobs
-kosply tailor --job-id 42           # Build a resume for one job
-kosply digest [--print]             # Send or print the approval digest
-kosply apply --approved             # Process the approved queue
-kosply inbox poll                   # Check for acknowledgements
+kosply analyze [--rules-only] [--limit N]  # Filter, parse and score new jobs
+kosply tailor --job-id 42 | --shortlisted [--no-llm]  # Build tailored resume(s)
+kosply digest [--print]             # Send or print the digest and Approve/Skip cards
+kosply approvals poll               # Record button taps, expire cards after 48h
+kosply approvals set 7 approve      # Approve or skip from the terminal
+kosply apply --approved             # Process the approved queue (honours DRY_RUN)
+kosply inbox poll                   # Check for acknowledgements, alert on missing ones
+kosply leads                        # Jobs pulled from LinkedIn/Naukri alert emails
 kosply status                       # Summary table
 kosply sheets sync                  # Push the tracker to Google Sheets
-kosply run                          # Start the scheduler
+kosply dashboard                    # Write data/dashboard.html
+kosply prep --application-id 7      # Interview preparation pack (Markdown)
+kosply run                          # Start the scheduler (never auto-applies)
 ```
 
 ---
@@ -571,38 +589,38 @@ Conventions:
 - [x] Typer entry point
 
 ### Phase 1: Discovery and digest
-- [ ] Config loading with pydantic
-- [ ] SQLite models and `db init`
-- [ ] Initial company registry (30 companies)
-- [ ] Greenhouse, Lever and Workday adapters with fixture tests
-- [ ] Deduplication and storage
-- [ ] Rule-based fresher filter
-- [ ] Read-only Telegram digest
+- [x] Config loading with pydantic
+- [x] SQLite models and `db init`
+- [ ] Initial company registry (30 companies): 42 drafted, 1 ready; the rest need `ats` / `ats_token` (manual lookup)
+- [x] Greenhouse, Lever and Workday adapters with fixture tests
+- [x] Deduplication and storage
+- [x] Rule-based fresher filter
+- [x] Read-only Telegram digest
 
 ### Phase 2: Analysis and tailoring
-- [ ] LLM client with rate limiting and retries
-- [ ] JD parser with schema validation
-- [ ] Fit scorer
-- [ ] Selector, rewriter and guardrail
-- [ ] Typst renderer and per-resume diff
+- [x] LLM client with rate limiting and retries (Gemini)
+- [x] JD parser with schema validation
+- [x] Fit scorer
+- [x] Selector, rewriter and guardrail
+- [x] Typst renderer and per-resume diff
 
 ### Phase 3: Approval and applying
-- [ ] Telegram Approve/Skip buttons
-- [ ] Greenhouse and Lever auto-apply (dry-run first)
-- [ ] Assisted mode for Workday and others
-- [ ] Daily cap, cooldown and duplicate protection
-- [ ] Email and Telegram confirmations
+- [x] Telegram Approve/Skip buttons
+- [x] Greenhouse and Lever auto-apply (dry-run first)
+- [x] Assisted mode for Workday and others
+- [x] Daily cap, cooldown and duplicate protection
+- [x] Email and Telegram confirmations
 
 ### Phase 4: Verification and tracking
-- [ ] Gmail OAuth and inbox poller
-- [ ] Email classifier and acknowledgement matcher
-- [ ] Google Sheets sync and `kosply status`
+- [x] Gmail OAuth and inbox poller
+- [x] Email classifier and acknowledgement matcher
+- [x] Google Sheets sync and `kosply status`
 
 ### Phase 5: Extensions
-- [ ] Ashby, SmartRecruiters and Darwinbox adapters
-- [ ] Turn LinkedIn/Naukri alert emails into leads for manual review
-- [ ] Web dashboard
-- [ ] Interview preparation pack per application
+- [x] Ashby and SmartRecruiters adapters; Darwinbox and others via `generic_html` selectors
+- [x] Turn LinkedIn/Naukri alert emails into leads for manual review
+- [x] Dashboard (static HTML, `kosply dashboard`)
+- [x] Interview preparation pack per application
 
 ---
 

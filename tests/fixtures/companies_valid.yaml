@@ -1,0 +1,20 @@
+- name: "Acme"
+  area: whitefield
+  campus: "ITPL"
+  careers_url: "https://boards.greenhouse.io/acme"
+  ats: greenhouse
+  ats_token: "acme"
+  priority: high
+- name: "Beta"
+  area: bellandur
+  campus: "RMZ Ecospace"
+  careers_url: "https://jobs.lever.co/beta"
+  ats: lever
+  ats_token: "beta"
+- name: "Gamma"
+  area: manyata
+  campus: "Manyata Embassy Business Park"
+  careers_url: "https://gamma.wd5.myworkdayjobs.com/External"
+  ats: workday
+  ats_token: { tenant: "gamma", site: "External", host: "wd5" }
+  priority: low
