@@ -1,0 +1,35 @@
+search:
+  target_domains: [software_development, machine_learning, deep_learning, data_science, artificial_intelligence]
+  include_title_keywords:
+    - "software engineer"
+    - "sde"
+    - "associate engineer"
+    - "graduate engineer trainee"
+    - "trainee"
+    - "machine learning"
+    - "ml engineer"
+    - "ai engineer"
+    - "data scientist"
+    - "data analyst"
+    - "deep learning"
+    - "nlp"
+    - "computer vision"
+    - "intern"
+  exclude_title_keywords: ["senior", "sr.", "lead", "staff", "principal", "manager", "architect", "director"]
+  max_experience_years: 1          # accept roles requiring <= this (0–1 by default; set 2 to widen)
+  locations: ["bengaluru", "bangalore"]
+  work_modes: [onsite, hybrid, remote]
+
+scoring:
+  min_fit_score: 65
+
+apply:
+  daily_cap: 12
+  auto_apply_ats: []               # e.g. ["greenhouse", "lever"] once you trust it
+  cooldown_days_same_company: 30
+
+schedule:
+  discover_cron: "0 8,13,19 * * *" # 8am, 1pm, 7pm IST
+  digest_cron: "30 19 * * *"
+  inbox_poll_minutes: 30
+  ack_timeout_hours: 48

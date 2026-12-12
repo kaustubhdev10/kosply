@@ -1,0 +1,55 @@
+# Copy to config/master_profile.yaml (gitignored) and fill in your real facts.
+# The tailoring engine can ONLY use what is in this file. More is better;
+# the selector picks what's relevant for each job.
+personal:
+  name: "Your Name"
+  email: "you@example.com"
+  phone: "+91-XXXXXXXXXX"
+  location: "Bengaluru, Karnataka"
+  links:
+    github: "https://github.com/you"
+    linkedin: "https://linkedin.com/in/you"
+    portfolio: ""
+
+education:
+  - degree: "B.E. Computer Science"
+    institution: "Your College"
+    start: 2021
+    end: 2025
+    cgpa: 8.2
+    coursework: ["Data Structures", "DBMS", "Operating Systems", "Machine Learning"]
+
+skills:
+  languages: ["Python", "Java", "SQL", "JavaScript"]
+  ml_dl: ["scikit-learn", "PyTorch", "TensorFlow", "Hugging Face Transformers"]
+  data: ["Pandas", "NumPy", "Matplotlib", "Power BI"]
+  web: ["React", "FastAPI", "Node.js"]
+  tools: ["Git", "Docker", "Linux", "AWS (EC2, S3)"]
+
+experience:
+  - id: exp_intern_1
+    role: "Software Engineering Intern"
+    company: "Company"
+    start: "2024-06"
+    end: "2024-08"
+    bullets:
+      - id: b1
+        text: "Built a FastAPI service that reduced report generation time from 10 min to 40 s."
+        skills: ["Python", "FastAPI", "SQL"]
+        metrics: ["10 min → 40 s"]
+
+projects:
+  - id: proj_rag
+    name: "RAG-based Document Q&A"
+    link: "https://github.com/you/rag-qa"
+    bullets:
+      - id: p1
+        text: "Built a retrieval-augmented QA system over 2,000 PDFs using LangChain and FAISS."
+        skills: ["Python", "LangChain", "FAISS", "LLMs"]
+        metrics: ["2,000 PDFs"]
+
+achievements:
+  - "Top 5% in XYZ Hackathon 2024"
+
+certifications:
+  - "Deep Learning Specialization — Coursera"

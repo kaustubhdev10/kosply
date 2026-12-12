@@ -1,0 +1,26 @@
+# Company registry. The `ats` field decides which discovery adapter is used.
+# See README → "Company registry" for how to identify a company's ATS.
+#
+# area:     whitefield | marathahalli | bellandur | manyata
+# ats:      greenhouse | lever | ashby | smartrecruiters | workday | generic_html
+# priority: high | medium | low
+#
+# Example entries (uncomment and replace with real companies):
+#
+# - name: "Example Corp"
+#   area: whitefield
+#   campus: "ITPL"
+#   careers_url: "https://boards.greenhouse.io/examplecorp"
+#   ats: greenhouse
+#   ats_token: "examplecorp"
+#   priority: high
+#
+# - name: "Another Co"
+#   area: manyata
+#   campus: "Manyata Embassy Business Park"
+#   careers_url: "https://anotherco.wd5.myworkdayjobs.com/External"
+#   ats: workday
+#   ats_token: { tenant: "anotherco", site: "External", host: "wd5" }
+#   priority: medium
+
+[]
