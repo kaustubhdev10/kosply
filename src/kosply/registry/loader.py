@@ -11,7 +11,9 @@ from pydantic import BaseModel, ConfigDict, HttpUrl, TypeAdapter, model_validato
 from kosply.config import CONFIG_DIR
 
 Area = Literal["whitefield", "marathahalli", "bellandur", "manyata", "bengaluru"]
-Ats = Literal["greenhouse", "lever", "ashby", "smartrecruiters", "workday", "generic_html"]
+Ats = Literal[
+    "greenhouse", "lever", "ashby", "smartrecruiters", "workday", "oracle", "generic_html"
+]
 Priority = Literal["high", "medium", "low"]
 LocationCheck = Literal["confirmed", "tenant_list", "hiring"]
 TODO = "TODO"
@@ -25,6 +27,16 @@ class WorkdayToken(BaseModel):
     host: str  # e.g. "wd5"
 
 
+class OracleToken(BaseModel):
+    """Oracle Recruiting Cloud site, from a URL like
+    https://{host}/hcmUI/CandidateExperience/en/sites/{site}/..."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    host: str  # e.g. "jpmc.fa.oraclecloud.com"
+    site: str  # e.g. "CX_1001"
+
+
 class Company(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -33,7 +45,7 @@ class Company(BaseModel):
     campus: str
     careers_url: HttpUrl
     ats: Ats
-    ats_token: str | WorkdayToken | None = None
+    ats_token: str | WorkdayToken | OracleToken | None = None
     priority: Priority = "medium"
     location_check: LocationCheck | None = None
     fresher_note: str | None = None
@@ -43,6 +55,8 @@ class Company(BaseModel):
     def _token_matches_ats(self) -> Company:
         if self.ats == "workday" and not isinstance(self.ats_token, WorkdayToken):
             raise ValueError(f"{self.name}: workday needs ats_token {{tenant, site, host}}")
+        if self.ats == "oracle" and not isinstance(self.ats_token, OracleToken):
+            raise ValueError(f"{self.name}: oracle needs ats_token {{host, site}}")
         if self.ats in {"greenhouse", "lever", "ashby", "smartrecruiters"} and not isinstance(
             self.ats_token, str
         ):

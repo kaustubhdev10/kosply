@@ -128,7 +128,7 @@
   campus: "Embassy Manyata Business Park"
   careers_url: "https://careers.oracle.com"
   location_check: tenant_list
-  # lookup 2026-12-12: Oracle Recruiting Cloud -> generic_html (or a future oracle_hcm adapter)
+  # lookup 2026-12-12: posts on Oracle's main site (CX_45001), so its jobs already come in under the Oracle entry; leave pending or delete
   ats: TODO
   ats_token: TODO
   priority: low
@@ -170,9 +170,9 @@
   campus: "Gopalan Global Axis, EPIP Zone"
   careers_url: "https://careers.oracle.com"
   location_check: tenant_list
-  # lookup 2026-12-12: Oracle Recruiting Cloud -> generic_html (or a future oracle_hcm adapter)
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Oracle API returned Bengaluru jobs
+  ats: oracle
+  ats_token: { host: "eeho.fa.us2.oraclecloud.com", site: "CX_45001" }
   priority: high
 
 - name: "Amazon"
@@ -276,9 +276,9 @@
   campus: "Embassy Tech Village"
   careers_url: "https://www.exlservice.com/careers"
   location_check: tenant_list
-  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_2) -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Oracle API returned Bengaluru jobs
+  ats: oracle
+  ats_token: { host: "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com", site: "CX_2" }
   priority: medium
 
 - name: "Moody's"
@@ -366,9 +366,9 @@
   campus: "RMZ Ecospace"
   careers_url: "https://kpmg.com/in/en/careers.html"
   location_check: tenant_list
-  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_3) -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Oracle API returned Bengaluru jobs; a second site CX_3001 has 12 more Bangalore jobs (purpose unclear; maybe campus)
+  ats: oracle
+  ats_token: { host: "ejgk.fa.em2.oraclecloud.com", site: "CX_3" }
   priority: low
 
 # ───────────────────── MARATHAHALLI (Prestige Tech Park, Kadubeesanahalli) ─────────────────────
@@ -379,9 +379,9 @@
   careers_url: "https://careers.jpmorgan.com"
   location_check: tenant_list
   fresher_note: "Runs graduate software engineering programs"
-  # lookup 2026-12-12: Oracle Recruiting Cloud (site cx_1001) -> generic_html
-  ats: TODO
-  ats_token: TODO
+  # verified 2026-12-12: Oracle API returned Bengaluru jobs
+  ats: oracle
+  ats_token: { host: "jpmc.fa.oraclecloud.com", site: "CX_1001" }
   priority: high
 
 - name: "Altair Engineering"

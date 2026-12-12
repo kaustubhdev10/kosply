@@ -374,7 +374,8 @@ To identify a company's ATS, look at its careers URL:
 | `jobs.ashbyhq.com` | `ashby` |
 | `jobs.smartrecruiters.com`, `careers.smartrecruiters.com` | `smartrecruiters` |
 | `*.myworkdayjobs.com` | `workday` |
-| Darwinbox, Keka, Zoho Recruit, SuccessFactors, Taleo, iCIMS | `generic_html` |
+| `*.oraclecloud.com/hcmUI/CandidateExperience/.../sites/CX_123` | `oracle` (token `{host, site}`) |
+| Darwinbox, Keka, Zoho Recruit, SuccessFactors, Taleo, iCIMS, Avature | `generic_html` |
 
 For `generic_html`, add CSS selectors so the adapter can read the careers page:
 
@@ -409,6 +410,7 @@ class DiscoveryAdapter(Protocol):
 | Ashby | `GET https://api.ashbyhq.com/posting-api/job-board/{org}` |
 | SmartRecruiters | `GET https://api.smartrecruiters.com/v1/companies/{id}/postings` |
 | Workday | `POST https://{tenant}.{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` |
+| Oracle Recruiting Cloud | `GET https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?finder=findReqs;siteNumber={site},locationId=...` |
 | Generic HTML | Playwright with CSS selectors defined in `companies.yaml` |
 
 `discovery/base.py` enforces these politeness rules:

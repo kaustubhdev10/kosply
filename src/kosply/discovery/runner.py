@@ -20,6 +20,7 @@ from kosply.discovery.base import DiscoveryAdapter, PoliteClient, RawJob
 from kosply.discovery.generic_html import GenericHtmlAdapter
 from kosply.discovery.greenhouse import GreenhouseAdapter
 from kosply.discovery.lever import LeverAdapter
+from kosply.discovery.oracle import OracleAdapter
 from kosply.discovery.smartrecruiters import SmartRecruitersAdapter
 from kosply.discovery.workday import WorkdayAdapter
 from kosply.registry.loader import Company
@@ -42,6 +43,7 @@ def default_adapters(client: PoliteClient, locations: Sequence[str]) -> dict[str
         "workday": WorkdayAdapter(client, locations),
         "ashby": AshbyAdapter(client),
         "smartrecruiters": SmartRecruitersAdapter(client, locations),
+        "oracle": OracleAdapter(client, locations),
         "generic_html": GenericHtmlAdapter(client),
     }
 

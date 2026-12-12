@@ -1,0 +1,6 @@
+{"items": [{"TotalJobsCount": 900, "requisitionList": [],
+  "locationsFacet": [
+    {"Id": 1, "Name": "India", "TotalCount": 300},
+    {"Id": 2, "Name": "Karnataka, India", "TotalCount": 120},
+    {"Id": 3, "Name": "BENGALURU, KARNATAKA, India", "TotalCount": 2},
+    {"Id": 4, "Name": "Pune, Maharashtra, India", "TotalCount": 40}]}]}
