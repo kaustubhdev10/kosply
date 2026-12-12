@@ -357,7 +357,7 @@ Kosply requests only these scopes: `gmail.send`, `gmail.readonly` and, if enable
 
 ```yaml
 - name: "Example Corp"
-  area: whitefield              # whitefield | marathahalli | bellandur | manyata
+  area: whitefield              # whitefield | marathahalli | bellandur | manyata | bengaluru (elsewhere in the city)
   campus: "ITPL"
   careers_url: "https://boards.greenhouse.io/examplecorp"
   ats: greenhouse
