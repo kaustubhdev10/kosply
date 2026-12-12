@@ -6,7 +6,7 @@ Kosply is a job-search agent for entry-level engineers in Bengaluru. It finds fr
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-> **Project status: pre-alpha.** The repository has its package layout, configuration, tooling and templates in place. The feature modules under `src/kosply/` are still empty, and the CLI exposes only `--help`. This document describes the target design. The [Roadmap](#roadmap) shows what is done and what is next.
+> **Project status: pre-alpha.** Phase 1 (discovery and digest) is mostly in place: config loading, the SQLite database, Greenhouse/Lever/Workday discovery, the rule-based fresher filter and a read-only Telegram digest. LLM analysis, tailoring and applying are not built yet. This document describes the target design. The [Roadmap](#roadmap) shows what is done and what is next.
 
 ---
 
@@ -266,7 +266,7 @@ pytest -q
 - [ ] `secrets/google_credentials.json` is present if you use Gmail or Sheets.
 - [ ] `git status` shows no files from `data/`, `secrets/` or personal config.
 
-> **Note:** the test files are placeholders right now, so `pytest -q` reports `no tests ran` and exits with code 5. That is expected until the Phase 1 tests are written.
+> **Note:** `pytest -q` runs the Phase 1 suite offline against recorded fixtures. Tests marked `live` are skipped.
 
 ### Troubleshooting
 
@@ -500,7 +500,7 @@ Event(id, entity, entity_id, type, payload_json, created_at)
 
 ## CLI Reference
 
-> These commands are planned and not implemented yet. Today `kosply --help` is the only working command.
+> Working today: `db init`, `registry validate`, `discover`, `analyze` (rule-based filter only) and `digest`. The rest are planned.
 
 ```bash
 kosply db init                      # Create database tables
@@ -571,13 +571,13 @@ Conventions:
 - [x] Typer entry point
 
 ### Phase 1: Discovery and digest
-- [ ] Config loading with pydantic
-- [ ] SQLite models and `db init`
-- [ ] Initial company registry (30 companies)
-- [ ] Greenhouse, Lever and Workday adapters with fixture tests
-- [ ] Deduplication and storage
-- [ ] Rule-based fresher filter
-- [ ] Read-only Telegram digest
+- [x] Config loading with pydantic
+- [x] SQLite models and `db init`
+- [ ] Initial company registry (30 companies): 42 drafted, 1 ready; the rest need `ats` / `ats_token`
+- [x] Greenhouse, Lever and Workday adapters with fixture tests
+- [x] Deduplication and storage
+- [x] Rule-based fresher filter
+- [x] Read-only Telegram digest
 
 ### Phase 2: Analysis and tailoring
 - [ ] LLM client with rate limiting and retries

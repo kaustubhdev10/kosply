@@ -48,18 +48,26 @@ def registry_validate(
     path: Annotated[Path | None, typer.Option(help="companies.yaml path")] = None,
 ) -> None:
     """Validate companies.yaml."""
-    from kosply.registry.loader import load_companies
+    from kosply.registry.loader import load_registry
 
     try:
-        companies = load_companies(path)
+        registry = load_registry(path)
     except (ValidationError, ValueError) as e:
         typer.secho(f"Invalid registry:\n{e}", fg="red", err=True)
         raise typer.Exit(1) from e
+    companies = registry.ready
     by_ats: dict[str, int] = {}
     for c in companies:
         by_ats[c.ats] = by_ats.get(c.ats, 0) + 1
     summary = ", ".join(f"{k}={v}" for k, v in sorted(by_ats.items())) or "empty"
-    typer.echo(f"OK: {len(companies)} companies ({summary})")
+    typer.echo(f"OK: {len(companies)} companies ready ({summary})")
+    if registry.pending:
+        typer.secho(
+            f"{len(registry.pending)} pending (ats/ats_token is TODO, skipped by discover):",
+            fg="yellow",
+        )
+        for name in registry.pending:
+            typer.echo(f"  - {name}")
 
 
 @app.command()

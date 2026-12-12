@@ -13,6 +13,8 @@ from kosply.config import CONFIG_DIR
 Area = Literal["whitefield", "marathahalli", "bellandur", "manyata"]
 Ats = Literal["greenhouse", "lever", "ashby", "smartrecruiters", "workday", "generic_html"]
 Priority = Literal["high", "medium", "low"]
+LocationCheck = Literal["confirmed", "tenant_list"]
+TODO = "TODO"
 
 
 class WorkdayToken(BaseModel):
@@ -33,6 +35,8 @@ class Company(BaseModel):
     ats: Ats
     ats_token: str | WorkdayToken | None = None
     priority: Priority = "medium"
+    location_check: LocationCheck | None = None
+    fresher_note: str | None = None
     selectors: dict[str, str] | None = None  # generic_html only
 
     @model_validator(mode="after")
@@ -51,15 +55,37 @@ class Company(BaseModel):
 _companies = TypeAdapter(list[Company])
 
 
-def load_companies(path: Path | None = None) -> list[Company]:
+def _is_pending(entry: object) -> bool:
+    """Draft entries whose ATS details haven't been worked out yet."""
+    if not isinstance(entry, dict):
+        return False
+    token = entry.get("ats_token")
+    token_todo = token == TODO or (isinstance(token, dict) and TODO in token.values())
+    return entry.get("ats") == TODO or token_todo
+
+
+class Registry(BaseModel):
+    ready: list[Company]
+    pending: list[str]  # names of draft entries with ats/ats_token still TODO
+
+
+def load_registry(path: Path | None = None) -> Registry:
     path = path or CONFIG_DIR / "companies.yaml"
     with path.open(encoding="utf-8") as fh:
         raw = yaml.safe_load(fh) or []
-    companies = _companies.validate_python(raw)
+    if not isinstance(raw, list):
+        raise ValueError("companies.yaml must be a list of companies")
+    names = [str(e.get("name", "")) if isinstance(e, dict) else "" for e in raw]
     seen: set[str] = set()
-    for c in companies:
-        key = c.name.casefold()
-        if key in seen:
-            raise ValueError(f"duplicate company name: {c.name}")
-        seen.add(key)
-    return companies
+    for name in names:
+        if name and name.casefold() in seen:
+            raise ValueError(f"duplicate company name: {name}")
+        seen.add(name.casefold())
+    pending = [n for e, n in zip(raw, names, strict=True) if _is_pending(e)]
+    ready = _companies.validate_python([e for e in raw if not _is_pending(e)])
+    return Registry(ready=ready, pending=pending)
+
+
+def load_companies(path: Path | None = None) -> list[Company]:
+    """Companies ready for discovery (pending drafts are skipped)."""
+    return load_registry(path).ready

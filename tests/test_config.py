@@ -67,3 +67,20 @@ def test_duplicate_company(tmp_path: Path) -> None:
     f.write_text(entry + entry.replace("name: X", "name: x"))
     with pytest.raises(ValueError, match="duplicate"):
         load_companies(f)
+
+
+def test_pending_entries_are_skipped(tmp_path: Path) -> None:
+    from kosply.registry.loader import load_registry
+
+    f = tmp_path / "c.yaml"
+    f.write_text(
+        '- {name: A, area: manyata, campus: C, careers_url: "https://a.io", ats: TODO,'
+        " ats_token: TODO, location_check: confirmed}\n"
+        '- {name: B, area: manyata, campus: C, careers_url: "https://b.io", ats: workday,'
+        " ats_token: TODO}\n"
+        '- {name: C, area: manyata, campus: C, careers_url: "https://c.io", ats: lever,'
+        ' ats_token: c, location_check: tenant_list, fresher_note: "big intake"}\n'
+    )
+    reg = load_registry(f)
+    assert reg.pending == ["A", "B"]
+    assert [c.name for c in reg.ready] == ["C"]

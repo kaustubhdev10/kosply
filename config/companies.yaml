@@ -1,26 +1,406 @@
-# Company registry. The `ats` field decides which discovery adapter is used.
-# See README → "Company registry" for how to identify a company's ATS.
+# Kosply: company registry (draft, 2026-12-12)
 #
-# area:     whitefield | marathahalli | bellandur | manyata
-# ats:      greenhouse | lever | ashby | smartrecruiters | workday | generic_html
-# priority: high | medium | low
+# YOUR TODO for each entry:
+#   1. Open careers_url, find the job search page, work out the ats + ats_token.
+#   2. Check the company still has an office in this area (location_check field).
 #
-# Example entries (uncomment and replace with real companies):
+# location_check values:
+#   confirmed   = a 2025-2026 source (job post, company page, recent news) puts them in this campus
+#   tenant_list = only listed in tech-park tenant lists, which are often years old; verify
 #
-# - name: "Example Corp"
-#   area: whitefield
-#   campus: "ITPL"
-#   careers_url: "https://boards.greenhouse.io/examplecorp"
-#   ats: greenhouse
-#   ats_token: "examplecorp"
-#   priority: high
-#
-# - name: "Another Co"
-#   area: manyata
-#   campus: "Manyata Embassy Business Park"
-#   careers_url: "https://anotherco.wd5.myworkdayjobs.com/External"
-#   ats: workday
-#   ats_token: { tenant: "anotherco", site: "External", host: "wd5" }
-#   priority: medium
+# fresher_note flags companies known for big fresher/off-campus hiring portals.
 
-[]
+# ───────────────────────── MANYATA (Nagawara, north ORR) ─────────────────────────
+
+- name: "Target in India"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://indiajobs.target.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Lowe's India"
+  area: manyata
+  campus: "Embassy Manyata Business Park (Willow L2)"
+  careers_url: "https://talent.lowes.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "IBM India"
+  area: manyata
+  campus: "Embassy Manyata Business Park (G1 block)"
+  careers_url: "https://www.ibm.com/careers"
+  location_check: confirmed
+  fresher_note: "Runs entry-level / associate hiring for graduates"
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "NVIDIA"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
+  location_check: tenant_list
+  ats: workday
+  ats_token: { tenant: "nvidia", site: "NVIDIAExternalCareerSite", host: "wd5" }
+  priority: high
+
+- name: "Cognizant"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://careers.cognizant.com"
+  location_check: tenant_list
+  fresher_note: "Large fresher/off-campus intake"
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Philips"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://www.careers.philips.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Nokia"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://www.nokia.com/about-us/careers/"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "HARMAN"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://jobs.harman.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "NXP Semiconductors"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://www.nxp.com/company/about-nxp/careers:CAREERS"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Rolls-Royce"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://careers.rolls-royce.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+- name: "GlobalFoundries"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://gf.com/careers/"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+- name: "Oracle Health (formerly Cerner)"
+  area: manyata
+  campus: "Embassy Manyata Business Park"
+  careers_url: "https://careers.oracle.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+# ───────────────────────── WHITEFIELD (ITPL / EPIP) ─────────────────────────
+
+- name: "SAP Labs India"
+  area: whitefield
+  campus: "EPIP Zone"
+  careers_url: "https://jobs.sap.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "GE Aerospace (John F. Welch Technology Centre)"
+  area: whitefield
+  campus: "EPIP Zone"
+  careers_url: "https://careers.geaerospace.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "GE HealthCare"
+  area: whitefield
+  campus: "EPIP Zone (JFWTC)"
+  careers_url: "https://careers.gehealthcare.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Oracle"
+  area: whitefield
+  campus: "Gopalan Global Axis, EPIP Zone"
+  careers_url: "https://careers.oracle.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Amazon"
+  area: whitefield
+  campus: "Divyasree Technopark (also Pritech Park, Bellandur)"
+  careers_url: "https://www.amazon.jobs"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Accenture"
+  area: whitefield
+  campus: "Whitefield + Bellandur delivery centres"
+  careers_url: "https://www.accenture.com/in-en/careers"
+  location_check: confirmed
+  fresher_note: "Large fresher/off-campus intake"
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "TCS"
+  area: whitefield
+  campus: "ITPL"
+  careers_url: "https://www.tcs.com/careers"
+  location_check: tenant_list
+  fresher_note: "Freshers apply via TCS NextStep portal / National Qualifier Test"
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Dell Technologies"
+  area: whitefield
+  campus: "Whitefield"
+  careers_url: "https://jobs.dell.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Schneider Electric"
+  area: whitefield
+  campus: "Whitefield"
+  careers_url: "https://careers.se.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+# ───────────────────── BELLANDUR (Embassy Tech Village / RMZ Ecospace) ─────────────────────
+
+- name: "Flipkart"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://www.flipkartcareers.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Cisco"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://jobs.cisco.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Fractal Analytics"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://fractal.ai/careers"
+  location_check: tenant_list
+  fresher_note: "AI/analytics firm; strong fit for DS/ML roles"
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "CitiusTech"
+  area: bellandur
+  campus: "Embassy Tech Village (EXL building)"
+  careers_url: "https://www.citiustech.com/careers"
+  location_check: confirmed
+  fresher_note: "Runs AI / Healthcare Data academies for new talent"
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "EXL"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://www.exlservice.com/careers"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Moody's"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://careers.moodys.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Wells Fargo"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://www.wellsfargojobs.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Eli Lilly"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://careers.lilly.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "CSG"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://www.csgi.com/careers/"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+- name: "Quest Global"
+  area: bellandur
+  campus: "Embassy Tech Village"
+  careers_url: "https://www.quest-global.com/careers/"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+- name: "Northern Trust"
+  area: bellandur
+  campus: "RMZ Ecospace, Campus 1C"
+  careers_url: "https://careers.northerntrust.com"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Intel"
+  area: bellandur
+  campus: "RMZ Ecospace"
+  careers_url: "https://jobs.intel.com"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Shell"
+  area: bellandur
+  campus: "RMZ Ecospace (also Whitefield)"
+  careers_url: "https://www.shell.com/careers"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "KPMG India"
+  area: bellandur
+  campus: "RMZ Ecospace"
+  careers_url: "https://kpmg.com/in/en/careers.html"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: low
+
+# ───────────────────── MARATHAHALLI (Prestige Tech Park, Kadubeesanahalli) ─────────────────────
+
+- name: "JPMorgan Chase"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://careers.jpmorgan.com"
+  location_check: tenant_list
+  fresher_note: "Runs graduate software engineering programs"
+  ats: TODO
+  ats_token: TODO
+  priority: high
+
+- name: "Altair Engineering"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://altair.com/careers"
+  location_check: confirmed
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Ericsson"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://www.ericsson.com/en/careers"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Wipro"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://careers.wipro.com"
+  location_check: tenant_list
+  fresher_note: "Large fresher intake via Elite/WILP national hiring"
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Capgemini"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://www.capgemini.com/in-en/careers/"
+  location_check: tenant_list
+  fresher_note: "Large fresher/off-campus intake"
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Deloitte (USI)"
+  area: marathahalli
+  campus: "Prestige Tech Park"
+  careers_url: "https://www2.deloitte.com/in/en/careers.html"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: medium
+
+- name: "Google"
+  area: marathahalli
+  campus: "Listed at Prestige Tech Park; main Bengaluru campus is in Mahadevapura (near Whitefield)"
+  careers_url: "https://www.google.com/about/careers/applications/"
+  location_check: tenant_list
+  ats: TODO
+  ats_token: TODO
+  priority: high
