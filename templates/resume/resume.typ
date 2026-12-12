@@ -10,9 +10,9 @@
 #let section(title) = {
   v(0.5em)
   text(weight: "bold", size: 10.5pt, tracking: 0.04em, upper(title))
-  v(-0.7em)
+  v(-0.45em)
   line(length: 100%, stroke: 0.5pt + gray)
-  v(-0.2em)
+  v(-0.1em)
 }
 
 #let entry(left, right) = grid(

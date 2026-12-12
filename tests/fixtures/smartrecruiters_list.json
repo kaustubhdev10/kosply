@@ -1,0 +1,4 @@
+{"offset": 0, "limit": 100, "totalFound": 2, "content": [
+ {"id": "744", "name": "Graduate Engineer Trainee", "location": {"city": "Bengaluru", "region": "Karnataka", "country": "in", "remote": false}},
+ {"id": "745", "name": "Data Analyst", "location": {"city": "Pune", "country": "in", "remote": false}}
+]}

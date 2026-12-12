@@ -16,7 +16,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 
 
 class Env(BaseSettings):
-    """Values read from the environment / `.env`. Everything is optional in Phase 1."""
+    """Values read from the environment / `.env`. Each stage checks what it needs."""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -29,6 +29,9 @@ class Env(BaseSettings):
     google_token_file: Path = Path("secrets/google_token.json")
     notify_email_to: str | None = None
     sheets_tracker_id: str | None = None
+    whatsapp_token: SecretStr | None = None
+    whatsapp_phone_number_id: str | None = None
+    whatsapp_to: str | None = None
 
     kosply_env: Literal["dev", "prod"] = "dev"
     kosply_dry_run: bool = True

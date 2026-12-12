@@ -105,6 +105,14 @@ class PoliteClient:
                 await asyncio.sleep(wait)
             self._last[host] = time.monotonic()
 
+    @property
+    def user_agent(self) -> str:
+        return self._ua
+
+    async def throttle_for(self, url: str) -> None:
+        """Apply the per-host delay to a request made outside this client (e.g. a browser)."""
+        await self._throttle(urlsplit(url).netloc)
+
     async def request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
         host = urlsplit(url).netloc
         for attempt in range(self._max_retries + 1):
