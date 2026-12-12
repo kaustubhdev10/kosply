@@ -1,6 +1,6 @@
 # 🚀 Kosply
 
-> An AI job-hunting agent for freshers in Bengaluru. It finds entry-level **Software Development, ML/DL, Data Science and AI** openings at companies in **Whitefield, Marathahalli, Bellandur and Manyata Tech Park**, tailors your resume truthfully for each role, applies (with your approval), and confirms every application by email/WhatsApp/Telegram — then double-checks that the company actually acknowledged it.
+> An AI job-hunting agent for freshers in Bengaluru. It finds entry-level **Software Development, ML/DL, Data Science and AI** openings at companies in **Whitefield, Marathahalli, Bellandur and Manyata Tech Park**, tailors your resume truthfully for each role, applies (with your approval), and confirms every application by email/Telegram — then double-checks that the company actually acknowledged it.
 
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
@@ -27,15 +27,16 @@
 15. [Applier](#-applier)
 16. [Notifications](#-notifications)
 17. [Acknowledgement matching](#-acknowledgement-matching)
-18. [Data model](#-data-model)
-19. [CLI usage](#-cli-usage)
-20. [Scheduling](#-scheduling)
-21. [Testing](#-testing)
-22. [Guardrails, ethics & terms of service](#-guardrails-ethics--terms-of-service)
-23. [Roadmap](#-roadmap)
-24. [Working on this repo with Claude Code](#-working-on-this-repo-with-claude-code)
-25. [Contributing](#-contributing)
-26. [License & disclaimer](#-license--disclaimer)
+18. [Staying on the free tier](#-staying-on-the-free-tier)
+19. [Data model](#-data-model)
+20. [CLI usage](#-cli-usage)
+21. [Scheduling](#-scheduling)
+22. [Testing](#-testing)
+23. [Guardrails, ethics & terms of service](#-guardrails-ethics--terms-of-service)
+24. [Roadmap](#-roadmap)
+25. [Working on this repo with Claude Code](#-working-on-this-repo-with-claude-code)
+26. [Contributing](#-contributing)
+27. [License & disclaimer](#-license--disclaimer)
 
 ---
 
@@ -71,7 +72,8 @@ Job hunting as a fresher in Bengaluru is a volume game played against strict fil
 - 📝 **Truthful resume tailoring** — selects and rephrases your real experience to match each JD; outputs a one-page ATS-friendly PDF.
 - ✅ **One-tap approval** — daily Telegram digest with Approve / Skip buttons.
 - 🤖 **Applier** — full auto for simple ATS forms; assisted (pre-filled, you finish) for complex portals.
-- 📬 **Confirmations** — email + Telegram/WhatsApp message after every application.
+- 📬 **Confirmations** — email + Telegram message after every application.
+- 💸 **100% free stack** — Gemini API free tier, Telegram, Gmail API, Google Sheets, Typst, GitHub. No paid services required.
 - 🔁 **Acknowledgement matching** — watches your Gmail for the company's "we received your application" email; alerts you if none arrives in 48h.
 - 📈 **Tracker** — SQLite database + optional Google Sheets sync.
 
@@ -88,7 +90,7 @@ Job hunting as a fresher in Bengaluru is a volume game played against strict fil
 6. TAILOR     → generate a truthful, job-specific resume PDF + screening answers
 7. APPROVE    → you get a digest; tap Approve or Skip
 8. APPLY      → bot submits (or pre-fills and hands off)
-9. CONFIRM    → you get an email + Telegram/WhatsApp confirmation
+9. CONFIRM    → you get an email + Telegram confirmation
 10. VERIFY    → inbox watcher matches the company's acknowledgement email
 11. TRACK     → status updates: Applied → Acknowledged → OA → Interview → Offer/Rejected
 ```
@@ -110,7 +112,7 @@ flowchart LR
     I -->|Approved| J[Applier<br/>Playwright]
     I -->|Skipped| D
     J --> D
-    J --> K[Notifier<br/>Email / Telegram / WhatsApp]
+    J --> K[Notifier<br/>Email / Telegram]
     L[Inbox Watcher<br/>Gmail API] --> M[Ack Matcher]
     M --> D
     M -->|No ack in 48h| K
@@ -131,11 +133,11 @@ Every stage reads from and writes to the database, so each stage can be run, re-
 | HTML parsing | `selectolax` / `BeautifulSoup4` | Fast and forgiving |
 | Browser automation | `Playwright` | Reliable form filling, headed mode for handoff |
 | Database | SQLite via `SQLModel` | Zero setup; swap to Postgres later |
-| LLM | Anthropic Claude API (pluggable) | JD parsing, scoring, tailoring |
+| LLM | Google Gemini API, free tier (`google-genai` SDK), behind a pluggable client | JD parsing, scoring, tailoring at zero cost |
+| LLM fallback (optional) | [Ollama](https://ollama.com) running a local model | Fully offline, no rate limits, if your laptop has the RAM |
 | Validation | `pydantic` v2 | Typed configs and LLM outputs |
 | Resume rendering | [Typst](https://typst.app) (LaTeX optional) | Clean, ATS-friendly PDFs, fast compile |
 | Approval & alerts | Telegram Bot API (`python-telegram-bot`) | Free, instant, inline buttons |
-| WhatsApp (optional) | Meta WhatsApp Cloud API | Needs business number + message templates |
 | Email | Gmail API | Send confirmations + read acknowledgements |
 | Tracker sync | Google Sheets API (`gspread`) | Easy to view on phone |
 | Scheduling | `APScheduler` or cron | Simple, local |
@@ -203,8 +205,7 @@ kosply/
 │   │   └── assisted.py           # Pre-fill & hand off to user
 │   ├── notify/
 │   │   ├── email.py
-│   │   ├── telegram.py
-│   │   └── whatsapp.py
+│   │   └── telegram.py
 │   ├── inbox/
 │   │   ├── gmail_client.py
 │   │   ├── classifier.py         # ack / OA / interview / rejection
@@ -240,7 +241,7 @@ kosply/
 - [Typst](https://github.com/typst/typst) CLI (for PDF rendering)
 - A Telegram account (for the approval bot)
 - A Google account (Gmail API + optional Sheets)
-- An LLM API key (Anthropic by default)
+- A free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) (no billing account needed)
 
 ### 1. Clone
 
@@ -313,8 +314,14 @@ kosply digest --print
 
 ```dotenv
 # LLM
-ANTHROPIC_API_KEY=sk-ant-...
-LLM_MODEL=claude-sonnet-4-5          # any supported model id
+LLM_PROVIDER=gemini                  # gemini | ollama
+GEMINI_API_KEY=                      # from aistudio.google.com/apikey
+GEMINI_MODEL_FAST=                   # a Flash-Lite model id, for JD parsing/filtering
+GEMINI_MODEL_SMART=                  # a Flash model id, for scoring/tailoring
+# check current model ids + your free limits in AI Studio
+LLM_MAX_REQUESTS_PER_MINUTE=8        # stay below your free-tier RPM
+LLM_MAX_REQUESTS_PER_DAY=200         # stay below your free-tier RPD
+OLLAMA_MODEL=                        # optional local fallback, e.g. a small instruct model
 
 # Telegram
 TELEGRAM_BOT_TOKEN=123456:ABC...
@@ -328,10 +335,6 @@ NOTIFY_EMAIL_TO=you@example.com
 # Google Sheets (optional)
 SHEETS_TRACKER_ID=
 
-# WhatsApp Cloud API (optional)
-WHATSAPP_TOKEN=
-WHATSAPP_PHONE_NUMBER_ID=
-WHATSAPP_TO=91XXXXXXXXXX
 
 # Runtime
 KOSPLY_ENV=dev
@@ -643,7 +646,6 @@ After every application:
 |---|---|
 | **Telegram** (recommended) | Talk to [@BotFather](https://t.me/BotFather) → `/newbot` → copy token. Send your bot a message, then get your chat ID from `https://api.telegram.org/bot<TOKEN>/getUpdates`. |
 | **Email** | Gmail API OAuth (see below). Sends to `NOTIFY_EMAIL_TO`. |
-| **WhatsApp** (optional) | Meta WhatsApp Cloud API: create a Meta developer app, add WhatsApp, get a phone number ID + token. Business-initiated messages require **pre-approved templates**. Twilio's WhatsApp sandbox is an easier option for testing. |
 
 ### Gmail API setup
 
@@ -674,6 +676,38 @@ The inbox watcher polls Gmail every 30 minutes:
 ```
 
 Unmatched recruiting emails are listed in the digest for manual linking: `kosply inbox link <email_id> <application_id>`.
+
+---
+
+## 💸 Staying on the free tier
+
+Kosply is designed to run at **zero cost**. The only resource with real limits is the Gemini free tier, so the pipeline is built to use as few LLM calls as possible.
+
+| Technique | Where | Effect |
+|---|---|---|
+| **Rules before LLM** | `analysis/fresher_filter.py` runs title/keyword/experience rules first | Most jobs are rejected without any LLM call |
+| **Only new jobs** | Discovery stores a content hash per job | A JD is never parsed twice |
+| **Two model sizes** | Flash-Lite for parsing/filtering, Flash for scoring/tailoring | Saves the stronger model's quota for the steps that need it |
+| **Batching** | Up to 5 short JDs parsed in one request | Fewer requests per day |
+| **Tailor only approved jobs** | Resume is generated *after* the fit score passes and you shortlist it | No quota spent on jobs you'd skip |
+| **Client-side rate limiter** | `llm/client.py` enforces `LLM_MAX_REQUESTS_PER_MINUTE` / `_PER_DAY` | Never hits a hard 429 storm |
+| **Backoff + resume** | On `429 RESOURCE_EXHAUSTED`, wait and retry; unfinished jobs carry over to the next run | Nothing is lost when the daily quota runs out |
+| **Local fallback** | `LLM_PROVIDER=ollama` | Unlimited, offline, slower |
+
+Rough budget: ~150 new jobs/day → ~30 survive rules → ~6–8 batched parse calls + ~30 scoring calls + ~10 tailoring calls ≈ **50 requests/day**, comfortably inside typical free-tier limits. Check your project's actual limits in AI Studio; they vary by model and change over time.
+
+> ⚠️ **Privacy note:** on the free tier, Google may use your prompts and responses to improve its products. Kosply only sends job descriptions and the relevant parts of your master profile — never your phone number, email, or address (the client strips the `personal:` block before every call).
+
+### Other free pieces
+
+| Need | Free option |
+|---|---|
+| Notifications & approvals | Telegram Bot API |
+| Email confirmations & ack matching | Gmail API (personal Google account) |
+| Tracker | Google Sheets API, or just SQLite + `kosply status` |
+| PDF rendering | Typst (open source) |
+| Hosting | Your own laptop/PC with the built-in scheduler; or an always-free cloud VM if you want it running 24/7 |
+| Code & CI | GitHub (public repo) + GitHub Actions for tests |
 
 ---
 
@@ -779,6 +813,7 @@ mypy src
 - [ ] Telegram digest (read-only)
 
 ### Phase 2 — Analysis & tailoring (Week 3)
+- [ ] Gemini client with rate limiter, retries and Ollama fallback
 - [ ] LLM JD parser with schema validation
 - [ ] Fit scorer + explanation
 - [ ] Master profile schema + example
@@ -802,7 +837,6 @@ mypy src
 
 ### Phase 5 — Nice to have
 - [ ] Ashby, SmartRecruiters, Darwinbox adapters
-- [ ] WhatsApp notifications
 - [ ] Parse LinkedIn/Naukri **alert emails** into leads (manual apply)
 - [ ] Referral finder: suggest people to ask for referrals (you send messages yourself)
 - [ ] Simple web dashboard (FastAPI + React)
@@ -834,6 +868,11 @@ tailors resumes truthfully, applies with user approval, and verifies acknowledge
 - Async httpx for network calls; every adapter must have fixture-based tests.
 - Prompts live in `src/kosply/llm/prompts/*.md` and are versioned.
 - Never commit secrets or anything under `data/`, `secrets/`, or personal config files.
+
+## LLM
+- Use the Gemini free tier via `google-genai`; all calls go through `src/kosply/llm/client.py` (rate limiter, retries, provider switch).
+- Minimise LLM calls: rules first, cache by content hash, batch where possible.
+- Strip the `personal:` block from the profile before any LLM call.
 
 ## Hard rules
 - The tailoring engine must never add skills, metrics, employers or projects not in master_profile.yaml.
